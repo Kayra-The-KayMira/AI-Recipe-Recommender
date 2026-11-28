@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Recipe Recommender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header class="hero">
+        <div class="hero-icon" aria-hidden="true">🍳</div>
         <h1>AI Recipe Recommender</h1>
         <p>Enter the ingredients you have, separated by commas.</p>
 
@@ -31,29 +34,35 @@
             <div class="recipe-grid">
                 {% for recipe in recipes %}
                     <article class="recipe-card">
-                        <h3>{{ recipe.name }}</h3>
+                        {% if loop.first %}
+                            <span class="top-pick">⭐ Top pick</span>
+                        {% endif %}
+
+                        <div class="card-header">
+                            <h3>{{ recipe.name }}</h3>
+                            <div class="match-ring" style="--match: {{ recipe.match_percentage }}">
+                                <span>{{ recipe.match_percentage | round | int }}%</span>
+                            </div>
+                        </div>
 
                         <div class="badges">
-                            <span class="badge">{{ recipe.cooking_time }} min</span>
+                            <span class="badge">⏱️ {{ recipe.cooking_time }} min</span>
                             {% if recipe.category %}
-                                <span class="badge">{{ recipe.category }}</span>
+                                <span class="badge">🍽️ {{ recipe.category }}</span>
                             {% endif %}
                             {% if recipe.servings %}
-                                <span class="badge">Servings: {{ recipe.servings }}</span>
+                                <span class="badge">👥 Servings: {{ recipe.servings }}</span>
                             {% endif %}
                         </div>
 
-                        <p class="match-label">{{ recipe.match_percentage | round | int }}% match</p>
-                        <progress value="{{ recipe.match_percentage }}" max="100"></progress>
-
                         {% if recipe.instructions %}
-                            <p>{{ recipe.instructions }}</p>
+                            <p class="instructions">{{ recipe.instructions }}</p>
                         {% endif %}
 
                         <h4>You have</h4>
                         <ul class="chips">
                             {% for item in recipe.matching_ingredients %}
-                                <li class="chip chip-have">{{ item }}</li>
+                                <li class="chip chip-have">✓ {{ item }}</li>
                             {% endfor %}
                         </ul>
 
@@ -61,17 +70,38 @@
                             <h4>Missing</h4>
                             <ul class="chips">
                                 {% for item in recipe.missing_ingredients %}
-                                    <li class="chip chip-missing">{{ item }}</li>
+                                    <li class="chip chip-missing">+ {{ item }}</li>
                                 {% endfor %}
                             </ul>
                         {% else %}
-                            <p class="complete">You have all the ingredients!</p>
+                            <p class="complete">🎉 You have all the ingredients!</p>
                         {% endif %}
                     </article>
                 {% endfor %}
             </div>
         {% elif ingredients_input %}
-            <p class="empty">No matching recipes found. Try different ingredients.</p>
+            <div class="empty">
+                <div class="empty-icon" aria-hidden="true">🔍</div>
+                <p>No matching recipes found. Try different ingredients.</p>
+            </div>
+        {% else %}
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon" aria-hidden="true">🥕</div>
+                    <h3>Add ingredients</h3>
+                    <p>Type what you have at home.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon" aria-hidden="true">✨</div>
+                    <h3>Get suggestions</h3>
+                    <p>We find recipes that match.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon" aria-hidden="true">👩‍🍳</div>
+                    <h3>Start cooking</h3>
+                    <p>See what you have and what is missing.</p>
+                </div>
+            </div>
         {% endif %}
     </main>
 </body>
