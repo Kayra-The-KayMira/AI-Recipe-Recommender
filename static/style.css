@@ -262,6 +262,48 @@ h3 {
     text-align: center;
 }
 
+/* Filters above the results */
+[hidden] {
+    display: none !important;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+}
+
+.filters label {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 180px;
+    gap: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.filters select {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.filters select:focus-visible {
+    outline: 3px solid var(--primary);
+}
+
 /* Shown before the first search */
 .steps {
     display: grid;

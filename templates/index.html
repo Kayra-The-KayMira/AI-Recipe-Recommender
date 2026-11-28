@@ -31,9 +31,46 @@
         {% if recipes %}
             <h2>Recommended Recipes</h2>
 
+            <div class="filters">
+                <label>
+                    Cooking time
+                    <select id="time-filter">
+                        <option value="">Any time</option>
+                        <option value="10">10 min or less</option>
+                        <option value="20">20 min or less</option>
+                        <option value="30">30 min or less</option>
+                    </select>
+                </label>
+
+                <label id="category-group" hidden>
+                    Category
+                    <select id="category-filter">
+                        <option value="">All categories</option>
+                    </select>
+                </label>
+
+                <label>
+                    Diet
+                    <select id="diet-filter">
+                        <option value="">Everything</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                    </select>
+                </label>
+            </div>
+
+            <p id="no-filter-results" class="empty" hidden>
+                No recipes match these filters.
+            </p>
+
             <div class="recipe-grid">
                 {% for recipe in recipes %}
-                    <article class="recipe-card">
+                    <article
+                        class="recipe-card"
+                        data-time="{{ recipe.cooking_time }}"
+                        data-category="{{ recipe.category or '' }}"
+                        data-ingredients="{{ (recipe.matching_ingredients + recipe.missing_ingredients) | join('|') }}"
+                    >
                         {% if loop.first %}
                             <span class="top-pick">⭐ Top pick</span>
                         {% endif %}
@@ -104,5 +141,7 @@
             </div>
         {% endif %}
     </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
