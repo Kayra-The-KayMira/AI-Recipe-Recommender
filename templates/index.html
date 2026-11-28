@@ -1,59 +1,78 @@
 <!DOCTYPE html>
-<html lang = "en">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name = "viewport" content="width = device-width, initial-scale = 1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Recipe Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>AI Recipe Recommender</h1>
+    <header class="hero">
+        <h1>AI Recipe Recommender</h1>
+        <p>Enter the ingredients you have, separated by commas.</p>
 
-    <p>Enter the ingredients you have, separated by commas.</p>
+        <form method="POST" class="search-form">
+            <input
+                type="text"
+                name="ingredients"
+                placeholder="egg, cheese, tomato"
+                value="{{ ingredients_input }}"
+                aria-label="Ingredients"
+                required
+            >
+            <button type="submit">Find Recipes</button>
+        </form>
+    </header>
 
-    <form method="POST">
-        <input
-            type = "text"
-            name = "ingredients"
-            placeholder = "egg, cheese, tomato"
-            value = "{{ ingredients_input}}"
-            required
-        >
-        <button type = "submit">Find Recipes</button>
-    </form>
+    <main class="container">
+        {% if recipes %}
+            <h2>Recommended Recipes</h2>
 
-    {% if recipes %}
-        <h2>Recommended Recipes</h2>
+            <div class="recipe-grid">
+                {% for recipe in recipes %}
+                    <article class="recipe-card">
+                        <h3>{{ recipe.name }}</h3>
 
-        {% for recipe in recipes %}
-            <article>
-                <h3>{{ recipe.name }}</h3>
+                        <div class="badges">
+                            <span class="badge">{{ recipe.cooking_time }} min</span>
+                            {% if recipe.category %}
+                                <span class="badge">{{ recipe.category }}</span>
+                            {% endif %}
+                            {% if recipe.servings %}
+                                <span class="badge">Servings: {{ recipe.servings }}</span>
+                            {% endif %}
+                        </div>
 
-                <p>
-                    Cooking time:
-                    {{ recipe.cooking_time }} minutes
-                </p>
+                        <p class="match-label">{{ recipe.match_percentage | round | int }}% match</p>
+                        <progress value="{{ recipe.match_percentage }}" max="100"></progress>
 
-                <p>{{ recipe.instructions }}</p>
+                        {% if recipe.instructions %}
+                            <p>{{ recipe.instructions }}</p>
+                        {% endif %}
 
-                <p>
-                    Matching ingredients:
-                    {{ recipe.matching_ingredients | join(",") }}
-                </p>
-                 
-                {% if recipe.missing_ingredients %}
-                    <p>
-                        Missing ingredients:
-                        {{ recipe.missing_ingredients | join(",") }}
-                    </p>
-                {% else %}
-                    <p>You have all the ingredients!</p>
-                {% endif %}
-            </article>
-            <hr>
-        {% endfor %}
+                        <h4>You have</h4>
+                        <ul class="chips">
+                            {% for item in recipe.matching_ingredients %}
+                                <li class="chip chip-have">{{ item }}</li>
+                            {% endfor %}
+                        </ul>
 
-    {% elif ingredients_input %}
-        <p>No matching recipes found. Try different ingredients.</p>
-    {% endif %}
+                        {% if recipe.missing_ingredients %}
+                            <h4>Missing</h4>
+                            <ul class="chips">
+                                {% for item in recipe.missing_ingredients %}
+                                    <li class="chip chip-missing">{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="complete">You have all the ingredients!</p>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% elif ingredients_input %}
+            <p class="empty">No matching recipes found. Try different ingredients.</p>
+        {% endif %}
+    </main>
 </body>
 </html>
