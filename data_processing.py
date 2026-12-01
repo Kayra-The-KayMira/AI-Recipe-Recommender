@@ -111,6 +111,25 @@ def process_recipes():
     return cleaned_recipes
 
 
+def prepare_embedding_text(recipe):
+    """Prepare recipe information for embedding generation."""
+
+    name = recipe.get("name", "")
+    ingredients = recipe.get("ingredients", [])
+    instructions = recipe.get("instructions", "")
+    category = recipe.get("category", "")
+
+    ingredients_text = ", ".join(ingredients)
+
+    embedding_text = (
+        f"Recipe: {name}. "
+        f"Ingredients: {ingredients_text}. "
+        f"Instructions: {instructions}. "
+        f"Category: {category}."
+    )
+
+    return embedding_text
+
 if __name__ == "__main__":
     processed_recipes = process_recipes()
 
