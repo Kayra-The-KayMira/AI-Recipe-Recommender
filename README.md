@@ -2,20 +2,20 @@
 
 Project Description
 
-AI Recipe Recommender is a web-based application that suggests recipes based on the ingredients avaible to the user. The project aims to help users decide what to cook by providing personalized meal suggestions.
+AI Recipe Recommender is a web-based application that suggests recipes based on the ingredients available to the user. The project aims to help users decide what to cook by providing personalized meal suggestions.
 
 Project Objectives
 
-* Recommender recipes based on avaible ingredients.
+* Recommend recipes based on available ingredients.
 * Help users reduce food waste.
 * Provide simple and accessible cooking instructions.
-* Explore the use of aertificial intelligence in everyday life.
+* Explore the use of artificial intelligence in everyday life.
 
 Features
 
 * Ingredient-based recipe recommendations.
 * Recipe descriptions and preparation instructions.
-* Estimated prepation and cooking times.
+* Estimated preparation and cooking times.
 * A simple and user-friendly web interface.
 * AI- powered recommendations (planned or implemented depending on the development stage).
 
@@ -44,11 +44,12 @@ pip install -r requirements.txt
 python app.py
 
 5. Open the local address displayed in the terminaş in your web browser.
+The recipe dataset (`recipes.json`) is included in the project repository. No separate dataset download is required.
 
 Usage
 
 1. Open the web application.
-2. Enter the ingredients avaible at home.
+2. Enter the ingredients available at home.
 3. Submit the ingredients.
 4. Review the recommended recipes and cooking instructions.
 
@@ -74,3 +75,29 @@ Future Improvements
 
  This project was developed for educational purposes.
 
+## Recipe Dataset
+
+The project includes a manually created dataset containing 20 sample recipes.
+
+The dataset is stored in `recipes.json` and includes:
+
+* Recipe name
+* Ingredients
+* Preparation instructions
+* Cooking time
+* Category
+* Number of servings
+
+All recipe information is written in English.
+
+## Data Processing
+
+The `data_processing.py` module is responsible for loading, validating, and cleaning recipe data.
+
+It performs the following operations:
+
+* Validates recipe information.
+* Removes invalid recipes.
+* Normalizes ingredient names.
+* Removes unnecessary spaces.
+* Removes duplicate ingredients.
