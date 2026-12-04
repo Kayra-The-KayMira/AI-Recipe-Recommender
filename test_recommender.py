@@ -1,5 +1,6 @@
 
 import unittest
+from unittest.mock import patch
 
 from recommender import recommend_recipes
 from embedding_recommender import calculate_recipe_similarity
@@ -57,18 +58,68 @@ class TestRecommendRecipes(unittest.TestCase):
         result = recommend_recipes(
             ["egg"],
             recipes=self.recipes,
-            use_ai = False
+            use_ai=False
+        )
+
+        omelette = next(
+            recipe for recipe in result
+            if recipe["name"] == "Test Omelette"
+        )
+
+        pasta = next(
+            recipe for recipe in result
+            if recipe["name"] == "Test Pasta"
         )
 
         self.assertEqual(
-            result[0]["recommendation_score"],
+            omelette["recommendation_score"],
+            80.0
+        )
+
+        self.assertEqual(
+            pasta["recommendation_score"],
             60.0
         )
 
-        self.assertEqual(
-            result[1]["recommendation_score"],
-            20.0
+    def test_ingredient_coverage(self):
+        result = recommend_recipes(
+            ["egg", "cheese"],
+            recipes=self.recipes,
+            use_ai=False
         )
+
+        omelette = next(
+            recipe for recipe in result
+            if recipe["name"] == "Test Omelette"
+        )
+
+        pasta = next(
+            recipe for recipe in result
+            if recipe["name"] == "Test Pasta"
+        )
+
+        self.assertEqual(omelette["ingredient_coverage"], 1.0)
+        self.assertEqual(pasta["ingredient_coverage"], 1.0)
+        self.assertEqual(pasta["match_percentage"], 50.0)
+
+    @patch("recommender.calculate_recipe_similarity", return_value=0.8)
+    def test_relevance_score(self, mock_similarity):
+        result = recommend_recipes(
+            ["egg"],
+            recipes=self.recipes,
+            use_ai=True
+        )
+
+        omelette = next(
+            recipe for recipe in result
+            if recipe["name"] == "Test Omelette"
+        )
+
+        # 0.75 * 1.0 + 0.25 * 0.8 = 0.95
+        self.assertEqual(omelette["relevance_score"], 95.0)
+        self.assertEqual(omelette["semantic_similarity"], 0.8)
+
+        mock_similarity.assert_called()
 
     def test_cooking_time_filter(self):
         result = recommend_recipes(
