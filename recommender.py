@@ -1,7 +1,8 @@
 
 from embedding_recommender import (
     calculate_recipe_similarity,
-    ingredients_match
+    ingredients_match,
+    ingredient_match_score
 )
 
 RECIPES = [
@@ -94,37 +95,72 @@ def recommend_recipes(
         if not recipe_ingredients:
             continue
 
-        matching_ingredients = set()
+        
+        ingredient_scores = {}
 
-        # Find matching recipe ingredients
         for recipe_ingredient in recipe_ingredients:
-            for user_ingredient in user_ingredients:
-                if ingredients_match(user_ingredient, recipe_ingredient):
-                    matching_ingredients.add(recipe_ingredient)
-                    break
+            best_score = max(
+                (
+                    ingredient_match_score(user_ingredient, recipe_ingredient)
+                    for user_ingredient in user_ingredients
+                ),
+            default=0.0
+            )
+
+            ingredient_scores[recipe_ingredient] = best_score
+
+        matching_ingredients = {
+            ingredient
+                for ingredient, score in ingredient_scores.items()
+                if score > 0
+            }
+
+        exact_matching_ingredients = {
+            ingredient
+            for ingredient, score in ingredient_scores.items()
+            if score == 1.0
+        }
+
+        partial_matching_ingredients = {
+            ingredient
+            for ingredient, score in ingredient_scores.items()
+            if 0 < score < 1.0
+        }
+
 
         # Only recipes with at least one matching ingredient
         # are included in the recommendation list.
         if not matching_ingredients:
             continue
 
-        missing_ingredients = recipe_ingredients - matching_ingredients
+        missing_ingredients = {
+            ingredient
+            for ingredient, score in ingredient_scores.items()
+            if score < 1.0
+        }
 
         # Percentage of recipe ingredients available to user
         match_percentage = (
-            len(matching_ingredients) / len(recipe_ingredients)
+            sum(ingredient_scores.values())
+            / len(recipe_ingredients)
         ) * 100
 
         # Percentage of user ingredients found in recipe
-        ingredient_coverage = (
-            len([
-                ingredient
-                for ingredient in user_ingredients
-                if any(
-                    ingredients_match(ingredient, recipe_ingredient)
+        user_ingredient_scores = []
+
+        for user_ingredient in user_ingredients:
+            best_score = max(
+                (
+                    ingredient_match_score(user_ingredient, recipe_ingredient)
                     for recipe_ingredient in recipe_ingredients
-                )
-            ]) / len(user_ingredients)
+                ),
+            default=0.0
+        )
+
+            user_ingredient_scores.append(best_score)
+
+        ingredient_coverage = (
+            sum(user_ingredient_scores) / len(user_ingredients)
         )
 
         recommendations.append({
@@ -134,7 +170,9 @@ def recommend_recipes(
             "match_count": len(matching_ingredients),
             "match_percentage": round(match_percentage, 2),
             "ingredient_coverage": round(ingredient_coverage, 4),
-            "is_complete": len(missing_ingredients) == 0
+            "is_complete": len(missing_ingredients) == 0,
+            "exact_matching_ingredients": sorted(exact_matching_ingredients),
+            "partial_matching_ingredients": sorted(partial_matching_ingredients)
         })
 
     # Calculate cooking time scores using eligible recipes

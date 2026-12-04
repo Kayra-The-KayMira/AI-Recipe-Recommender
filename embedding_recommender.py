@@ -104,27 +104,54 @@ def normalize_ingredient(ingredient):
         ingredient
     )
 
-def ingredients_match(user_ingredient, recipe_ingredient):
+
+def ingredient_match_score(user_ingredient, recipe_ingredient):
+    """
+    Return ingredient matching score:
+    1.0 = exact match
+    0.5 = partial match
+    0.0 = no match
+    """
 
     user_ingredient = normalize_ingredient(user_ingredient)
     recipe_ingredient = normalize_ingredient(recipe_ingredient)
 
+    # Exact match
     if user_ingredient == recipe_ingredient:
-        return True
+        return 1.0
 
-    # General egg input matches whole eggs, yolks and whites
-    if user_ingredient == "egg":
-        if recipe_ingredient in ("egg yolk", "egg white"):
-            return True
+    # General and specific egg parts partially match
+    egg_parts = ("egg yolk", "egg white")
 
-    # General cheese matches cheese varieties
-    if user_ingredient == "cheese" and "cheese" in recipe_ingredient:
-        return True
+    if user_ingredient == "egg" and recipe_ingredient in egg_parts:
+        return 0.5
 
-    if recipe_ingredient == "cheese" and "cheese" in user_ingredient:
-        return True
+    if recipe_ingredient == "egg" and user_ingredient in egg_parts:
+        return 0.5
 
-    return False
+    # General cheese matches specific cheese varieties partially
+    if user_ingredient == "cheese":
+        if "cheese" in recipe_ingredient:
+            return 0.5
+
+    # Specific cheese can partially match general cheese
+    if recipe_ingredient == "cheese":
+        if "cheese" in user_ingredient:
+            return 0.5
+
+    return 0.0
+
+
+def ingredients_match(user_ingredient, recipe_ingredient):
+    """
+    Backward-compatible boolean matching function.
+    """
+
+    return ingredient_match_score(
+        user_ingredient,
+        recipe_ingredient
+    ) > 0
+
 
 def get_embedding(ingredient):
 

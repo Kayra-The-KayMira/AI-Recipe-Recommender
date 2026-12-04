@@ -357,5 +357,96 @@ class TestRecommendRecipes(unittest.TestCase):
         self.assertFalse(ingredients_match("feta cheese", "cheddar cheese"))
         self.assertFalse(ingredients_match("lime", "lemon"))
 
+    def test_partial_ingredient_matching(self):
+        recipes = [
+            {
+                "id": 1,
+                "name": "Egg Yolk Recipe",
+                "ingredients": ["egg yolk"],
+                "cooking_time": 10
+            },
+            {
+                "id": 2,
+                "name": "Egg Recipe",
+                "ingredients": ["egg"],
+                "cooking_time": 10
+            }
+        ]
+
+        results = recommend_recipes(
+            ["egg"],
+            recipes=recipes,
+            use_ai=False
+        )
+
+        egg_yolk_recipe = next(
+            recipe for recipe in results
+            if recipe["name"] == "Egg Yolk Recipe"
+        )
+
+        egg_recipe = next(
+            recipe for recipe in results
+            if recipe["name"] == "Egg Recipe"
+        )
+
+        self.assertEqual(
+            egg_yolk_recipe["match_percentage"],
+            50.0
+        )
+
+        self.assertEqual(
+            egg_recipe["match_percentage"],
+            100.0
+        )
+
+        self.assertEqual(
+            egg_yolk_recipe["partial_matching_ingredients"],
+            ["egg yolk"]
+        )
+
+        self.assertEqual(
+            egg_recipe["exact_matching_ingredients"],
+            ["egg"]
+        )
+
+    def test_partial_ingredient_coverage(self):
+        recipes = [
+            {
+                "id": 1,
+                "name": "Egg Yolk Recipe",
+                "ingredients": ["egg yolk"],
+                "cooking_time": 10
+            }
+        ]
+
+        results = recommend_recipes(
+            ["egg"],
+            recipes=recipes,
+            use_ai=False
+        )
+
+        self.assertEqual(
+            results[0]["ingredient_coverage"],
+            0.5
+        )
+
+    def test_egg_part_matches_general_egg_partially(self):
+        from embedding_recommender import ingredient_match_score
+
+        self.assertEqual(
+            ingredient_match_score("egg yolk", "egg"),
+            0.5
+        )
+
+        self.assertEqual(
+            ingredient_match_score("egg white", "egg"),
+            0.5
+        )
+
+        self.assertEqual(
+            ingredient_match_score("egg yolk", "egg white"),
+            0.0
+        )
+
 if __name__ == "__main__":
     unittest.main()
