@@ -13,19 +13,92 @@ model = SentenceTransformer(
 
 
 # Known ingredient synonyms
+
 INGREDIENT_ALIASES = {
+    # Vegetable synonyms
     "aubergine": "eggplant",
     "courgette": "zucchini",
     "coriander": "cilantro",
+    "garbanzo beans": "chickpeas",
+    "chickpea": "chickpeas",
+    "spring onion": "green onion",
+    "scallion": "green onion",
+
+    # Chili variations
+    "chilli": "chili",
+    "chilli pepper": "chili pepper",
+
+    # Egg variations
     "eggs": "egg",
     "egg yolks": "egg yolk",
-    "egg whites": "egg white"
+    "egg whites": "egg white",
+
+    # Other common variations
+    "ground beef": "minced beef",
+    "powdered sugar": "icing sugar"
 }
 
+def singularize_ingredient(ingredient):
+    """Convert common English plural ingredient names to singular."""
+
+    words = ingredient.split()
+
+    if not words:
+        return ingredient
+
+    word = words[-1]
+
+    # Common irregular plurals
+    irregular_plurals = {
+        "leaves": "leaf",
+        "loaves": "loaf",
+        "mice": "mouse",
+        "teeth": "tooth",
+        "feet": "foot",
+        "men": "man",
+        "women": "woman",
+        "children": "child"
+    }
+
+    if word in irregular_plurals:
+        words[-1] = irregular_plurals[word]
+
+    # Berries -> berry, cherries -> cherry
+    elif len(word) > 4 and word.endswith("ies"):
+        words[-1] = word[:-3] + "y"
+
+    # Tomatoes -> tomato, potatoes -> potato
+    elif len(word) > 4 and word.endswith("oes"):
+        words[-1] = word[:-2]
+
+    # Dishes -> dish, boxes -> box, matches -> match
+    elif len(word) > 4 and word.endswith(("ches", "shes", "xes", "zes")):
+        words[-1] = word[:-2]
+
+    # Onions -> onion, carrots -> carrot
+    elif (
+        len(word) > 3
+        and word.endswith("s")
+        and not word.endswith(("ss", "us", "is"))
+    ):
+        words[-1] = word[:-1]
+
+    return " ".join(words)
 
 def normalize_ingredient(ingredient):
     ingredient = ingredient.strip().lower()
+    ingredient = " ".join(ingredient.split())
 
+    # Apply known aliases first
+    ingredient = INGREDIENT_ALIASES.get(
+        ingredient,
+        ingredient
+    )
+
+    # Convert common plural forms to singular
+    ingredient = singularize_ingredient(ingredient)
+
+    # Apply aliases once more after singularization
     return INGREDIENT_ALIASES.get(
         ingredient,
         ingredient

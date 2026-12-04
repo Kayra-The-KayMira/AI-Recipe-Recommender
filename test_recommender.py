@@ -237,6 +237,74 @@ class TestRecommendRecipes(unittest.TestCase):
 
         self.assertEqual(len(results), 0)
 
+    def test_ingredient_aliases(self):
+        from embedding_recommender import normalize_ingredient
+
+        self.assertEqual(normalize_ingredient("aubergine"), "eggplant")
+        self.assertEqual(normalize_ingredient("courgette"), "zucchini")
+        self.assertEqual(normalize_ingredient("garbanzo beans"), "chickpeas")
+        self.assertEqual(normalize_ingredient("chickpea"), "chickpeas")
+        self.assertEqual(normalize_ingredient("spring onion"), "green onion")
+        self.assertEqual(normalize_ingredient("scallion"), "green onion")
+        self.assertEqual(normalize_ingredient("chilli"), "chili")
+        self.assertEqual(normalize_ingredient("eggs"), "egg")
+
+    def test_ingredient_whitespace_normalization(self):
+        from embedding_recommender import normalize_ingredient
+
+        self.assertEqual(
+            normalize_ingredient("  red   onion "),
+            "red onion"
+        )
+
+    def test_plural_ingredient_normalization(self):
+        from embedding_recommender import normalize_ingredient
+
+        self.assertEqual(normalize_ingredient("carrots"), "carrot")
+        self.assertEqual(normalize_ingredient("potatoes"), "potato")
+        self.assertEqual(normalize_ingredient("tomatoes"), "tomato")
+        self.assertEqual(normalize_ingredient("onions"), "onion")
+        self.assertEqual(normalize_ingredient("mushrooms"), "mushroom")
+
+
+    def test_plural_ingredient_matching(self):
+        from embedding_recommender import ingredients_match
+
+        self.assertTrue(ingredients_match("carrot", "carrots"))
+        self.assertTrue(ingredients_match("potatoes", "potato"))
+        self.assertTrue(ingredients_match("tomato", "tomatoes"))
+
+    def test_plural_normalization_preserves_non_plural_words(self):
+        from embedding_recommender import normalize_ingredient
+
+        self.assertEqual(normalize_ingredient("asparagus"), "asparagus")
+        self.assertEqual(normalize_ingredient("couscous"), "couscous")
+        self.assertEqual(normalize_ingredient("glass"), "glass")
+
+    def test_plural_multiword_ingredient(self):
+        from embedding_recommender import normalize_ingredient
+
+        self.assertEqual(
+            normalize_ingredient("green onions"),
+            "green onion"
+        )
+
+    def test_irregular_plural_normalization(self):
+        from embedding_recommender import normalize_ingredient
+
+        self.assertEqual(normalize_ingredient("leaves"), "leaf")
+        self.assertEqual(normalize_ingredient("loaves"), "loaf")
+        self.assertEqual(normalize_ingredient("mice"), "mouse")
+        self.assertEqual(normalize_ingredient("teeth"), "tooth")
+
+    def test_normalization_does_not_match_unrelated_ingredients(self):
+        from embedding_recommender import ingredients_match
+
+        self.assertFalse(ingredients_match("carrot", "chocolate"))
+        self.assertFalse(ingredients_match("potato", "tomato"))
+        self.assertFalse(ingredients_match("egg yolk", "egg white"))
+        self.assertFalse(ingredients_match("feta cheese", "cheddar cheese"))
+        self.assertFalse(ingredients_match("lime", "lemon"))
 
 if __name__ == "__main__":
     unittest.main()
