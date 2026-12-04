@@ -1,12 +1,13 @@
+
 # AI/ML Integration Research
 
 ## 1. What is Sentence Transformers?
 
 Sentence Transformers is a Python library used to convert text into numerical vector representations called embeddings.
 
-These embeddings help computers understand semantic similarities between texts.
+These embeddings help computers measure semantic similarities between texts.
 
-In this project, Sentence Transformers will be used to represent recipe information as embeddings and compare recipes with user-provided ingredients.
+In this project, Sentence Transformers is used to represent recipe information as embeddings and compare recipes with user-provided search queries.
 
 ## 2. Selected Embedding Model
 
@@ -19,20 +20,21 @@ This model was selected because:
 - It does not require a paid API.
 - It is suitable for comparing English text.
 
-The model will be used to generate vector representations of recipe information.
+The model generates a 384-dimensional vector for each recipe.
 
 ## 3. Embedding Input Fields
 
-The following recipe fields will be combined to create embedding text:
+The following recipe fields are combined to create embedding text:
 
 - `name`
 - `ingredients`
+- `summary`
 - `instructions`
 - `category`
 
-The `cooking_time` field will not be included in the embedding text.
+The `cooking_time` and `servings` fields are stored separately as metadata.
 
-Instead, it will be stored as separate metadata and used by the recommendation system for cooking time filtering.
+They can be used by the recommendation system for filtering.
 
 ## 4. Data Processing Integration
 
@@ -40,34 +42,66 @@ The `data_processing.py` module prepares recipe data for the embedding process.
 
 It performs the following operations:
 
-- Loads recipes from `recipes.json`.
-- Validates recipe information.
+- Loads structured and English recipe data from JSONL files.
+- Matches recipes using their IDs.
 - Cleans ingredient names.
 - Removes unnecessary spaces.
-- Removes duplicate ingredients.
-- Prepares embedding text by combining the selected recipe fields.
-
-The cleaned recipe data will be provided to the `embedding_recommender.py` module.
+- Removes duplicate ingredients within a recipe.
+- Converts recipe instructions into text.
+- Calculates total cooking time when available.
+- Prepares embedding text by combining recipe fields.
+- Checks missing information and duplicate recipes.
 
 ## 5. Embedding Workflow
 
-The planned embedding workflow consists of the following steps:
+The implemented embedding workflow consists of the following steps:
 
-1. Load recipe data from `recipes.json`.
-2. Clean and validate the recipe data using `data_processing.py`.
-3. Prepare embedding text for each recipe.
-4. Load the `all-MiniLM-L6-v2` model.
-5. Generate embeddings from the prepared recipe texts.
-6. Use semantic similarity to compare recipe representations.
+1. Load processed recipe data from `recipes.json`.
+2. Prepare embedding text using `prepare_embedding_text()`.
+3. Load the `all-MiniLM-L6-v2` model.
+4. Generate embeddings for all recipes.
+5. Save the generated vectors in `recipe_embeddings.npy`.
+6. Load the saved embeddings for similarity searches.
+7. Convert user search queries into embeddings.
+8. Calculate cosine similarity between the query and recipe embeddings.
+9. Return the five most similar recipes.
 
-The embedding generation and similarity recommendation process will be handled by the `embedding_recommender.py` module.
+## 6. Dataset and Embedding Statistics
 
-## 6. Project Scope
+- Total processed recipes: 1,561
+- Embedding model: `all-MiniLM-L6-v2`
+- Embedding dimensions: 384
+- Embedding matrix shape: `(1561, 384)`
+- Generated embedding file: `recipe_embeddings.npy`
+- Similarity method: Cosine Similarity
+- Recipe language: English
 
-The current project uses a manually created dataset containing 20 English recipes.
+## 7. Similarity Testing
 
-The embedding approach is designed to improve recipe recommendations by considering semantic similarities between recipe information and user-provided ingredients.
+The similarity search implementation is tested using `test_similarity.py`.
 
-The embedding implementation will be integrated with the existing recommendation system in coordination with the first team member.
+The system accepts user-provided recipe names or ingredient descriptions.
 
-No paid external AI API is required for the planned local embedding approach.
+It converts the search query into an embedding and compares it with the stored recipe embeddings.
+
+The five recipes with the highest similarity scores are displayed.
+
+An initial test was performed using the query:
+
+`rice with vegetables`
+
+The system successfully returned five similar recipes.
+
+## 8. Project Scope
+
+The embedding approach improves recipe recommendations by considering semantic similarities between recipe information and user-provided search queries.
+
+The embedding generation and similarity testing are implemented in:
+
+- `generate_embeddings.py`
+- `test_similarity.py`
+- `data_processing.py`
+
+The current implementation uses a local embedding model and does not require a paid external AI API.
+
+Further integration with the main recommendation system will be coordinated with the first team member.
