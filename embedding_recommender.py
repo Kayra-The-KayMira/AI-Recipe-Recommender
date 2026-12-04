@@ -16,7 +16,10 @@ model = SentenceTransformer(
 INGREDIENT_ALIASES = {
     "aubergine": "eggplant",
     "courgette": "zucchini",
-    "coriander": "cilantro"
+    "coriander": "cilantro",
+    "eggs": "egg",
+    "egg yolks": "egg yolk",
+    "egg whites": "egg white"
 }
 
 
@@ -27,6 +30,28 @@ def normalize_ingredient(ingredient):
         ingredient,
         ingredient
     )
+
+def ingredients_match(user_ingredient, recipe_ingredient):
+
+    user_ingredient = normalize_ingredient(user_ingredient)
+    recipe_ingredient = normalize_ingredient(recipe_ingredient)
+
+    if user_ingredient == recipe_ingredient:
+        return True
+
+    # General egg input matches whole eggs, yolks and whites
+    if user_ingredient == "egg":
+        if recipe_ingredient in ("egg yolk", "egg white"):
+            return True
+
+    # General cheese matches cheese varieties
+    if user_ingredient == "cheese" and "cheese" in recipe_ingredient:
+        return True
+
+    if recipe_ingredient == "cheese" and "cheese" in user_ingredient:
+        return True
+
+    return False
 
 def get_embedding(ingredient):
 
@@ -179,5 +204,28 @@ if __name__ == "__main__":
             )
 
     print("\nCached Recipes:", len(RECIPE_EMBEDDING_CACHE))
+
+print("\n" + "=" * 50)
+print("RAW EMBEDDING SIMILARITY TEST")
+print("=" * 50)
+
+similarity_tests = [
+    ("chickpeas", "garbanzo beans"),
+    ("red onion", "onion"),
+    ("lime", "lemon"),
+    ("spinach", "lettuce"),
+    ("potato", "chocolate")
+]
+
+for ingredient1, ingredient2 in similarity_tests:
+    score = calculate_similarity(
+        ingredient1,
+        ingredient2
+    )
+
+    print(
+        f"{ingredient1} vs {ingredient2}: "
+        f"{score:.4f}"
+    )
 
 

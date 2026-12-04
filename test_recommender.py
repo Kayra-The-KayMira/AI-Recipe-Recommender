@@ -55,18 +55,19 @@ class TestRecommendRecipes(unittest.TestCase):
 
     def test_recommendation_score(self):
         result = recommend_recipes(
-            ["egg", "cheese"],
-            recipes=self.recipes
+            ["egg"],
+            recipes=self.recipes,
+            use_ai = False
         )
 
         self.assertEqual(
             result[0]["recommendation_score"],
-            100.0
+            60.0
         )
 
         self.assertEqual(
             result[1]["recommendation_score"],
-            40.0
+            20.0
         )
 
     def test_cooking_time_filter(self):
@@ -100,6 +101,34 @@ class TestRecommendRecipes(unittest.TestCase):
             self.assertIn("ai_score", recipe)
             self.assertIn("recommendation_score", recipe)
 
+    def test_ai_changes_recommendation_score(self):
+        classic_result = recommend_recipes(
+            ["egg"],
+            recipes = self.recipes,
+            use_ai = False
+        )
+
+        ai_result = recommend_recipes(
+            ["egg"],
+            recipes = self.recipes,
+            use_ai = True
+        )
+
+        classic_omelette = next(
+            recipe for recipe in classic_result
+            if recipe["name"] == "Test Omelette"
+        )
+
+        ai_omelette = next(
+            recipe for recipe in ai_result
+            if recipe["name"] == "Test Omelette"
+        )
+
+        self.assertNotEqual(
+            classic_omelette["recommendation_score"],
+            ai_omelette["recommendation_score"]
+        )
+
     def test_ai_disabled(self):
         result = recommend_recipes(
             ["egg", "cheese"],
@@ -111,6 +140,102 @@ class TestRecommendRecipes(unittest.TestCase):
 
         for recipe in result:
             self.assertEqual(recipe["ai_score"], 0)
+
+    def test_general_cheese_matches_cheese_varieties(self):
+        recipes = [
+            {
+                "name": "Feta Salad",
+                "ingredients": ["feta cheese", "tomato"],
+                "cooking_time": 10
+            },
+            {
+                "name": "Cheddar Sandwich",
+                "ingredients": ["cheddar cheese", "bread"],
+                "cooking_time": 10
+            },
+            {
+                "name": "Chocolate Cake",
+                "ingredients": ["chocolate", "flour"],
+                "cooking_time": 10
+            }
+        ]
+
+        results = recommend_recipes(
+            ["cheese"],
+            recipes = recipes,
+            use_ai = False
+        )
+
+        recipe_names = [recipe["name"] for recipe in results]
+
+        self.assertIn("Feta Salad", recipe_names)
+        self.assertIn("Cheddar Sandwich", recipe_names)
+        self.assertNotIn("Chocolate Cake", recipe_names)
+
+    def test_specific_cheese_does_not_match_other_cheese(self):
+        recipes = [
+            {
+                "name": "Cheddar Sandwich",
+                "ingredients": ["cheddar cheese", "bread"],
+                "cooking_time": 10
+            }
+    ]
+
+        results = recommend_recipes(
+            ["feta cheese"],
+            recipes=recipes,
+            use_ai=False
+        )
+
+        self.assertEqual(len(results), 0)
+
+    def test_egg_matches_eggs_yolks_and_whites(self):
+        recipes = [
+            {
+                "name": "Egg Recipe",
+                "ingredients": ["eggs", "salt"],
+                "cooking_time": 10
+            },
+            {
+                "name": "Egg Yolk Recipe",
+                "ingredients": ["egg yolks", "salt"],
+                "cooking_time": 10
+            },
+            {
+                "name": "Egg White Recipe",
+                "ingredients": ["egg whites", "salt"],
+                "cooking_time": 10
+            }
+        ]
+
+        results = recommend_recipes(
+            ["egg"],
+            recipes=recipes,
+            use_ai=False
+        )
+
+        recipe_names = [recipe["name"] for recipe in results]
+
+        self.assertIn("Egg Recipe", recipe_names)
+        self.assertIn("Egg Yolk Recipe", recipe_names)
+        self.assertIn("Egg White Recipe", recipe_names)
+
+    def test_egg_yolk_does_not_match_egg_white(self):
+        recipes = [
+            {
+                "name": "Egg White Recipe",
+                "ingredients": ["egg whites", "salt"],
+                "cooking_time": 10
+            }
+        ]
+
+        results = recommend_recipes(
+            ["egg yolk"],
+            recipes=recipes,
+            use_ai=False
+        )
+
+        self.assertEqual(len(results), 0)
 
 
 if __name__ == "__main__":

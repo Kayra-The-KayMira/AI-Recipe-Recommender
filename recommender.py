@@ -1,4 +1,7 @@
-from embedding_recommender import calculate_recipe_similarity
+from embedding_recommender import (
+    calculate_recipe_similarity,
+    ingredients_match
+)
 RECIPES = [
     {
         "name": "Cheese Omlette",
@@ -62,8 +65,10 @@ def recommend_recipes(user_ingredients, max_cooking_time = None, recipes = None,
 
     for recipe in recipes:
 
+        recipe_time = recipe.get("cooking_time")
+
         if max_cooking_time is not None:
-            if recipe["cooking_time"] > max_cooking_time:
+            if recipe_time is None or recipe_time > max_cooking_time:
                 continue
 
         recipe_ingredients = {
@@ -74,11 +79,15 @@ def recommend_recipes(user_ingredients, max_cooking_time = None, recipes = None,
         if not recipe_ingredients:
             continue
 
-        matching_ingredients = user_ingredients.intersection(
-            recipe_ingredients
-        )
+        matching_ingredients = set()
 
-        missing_ingredients = recipe_ingredients - user_ingredients
+        for recipe_ingredient in recipe_ingredients:
+            for user_ingredient in user_ingredients:
+                if ingredients_match(user_ingredient, recipe_ingredient):
+                    matching_ingredients.add(recipe_ingredient)
+                    break
+
+        missing_ingredients = recipe_ingredients - matching_ingredients
 
         if matching_ingredients:
 
@@ -93,17 +102,28 @@ def recommend_recipes(user_ingredients, max_cooking_time = None, recipes = None,
                 "is_complete": len(missing_ingredients) == 0
             })
 
-    cooking_time = [recipe["cooking_time"] for recipe in recipes]
+    cooking_times = [
+        recipe.get("cooking_time")
+        for recipe in recipes
+        if isinstance(recipe.get("cooking_time"), (int, float))
+        and not isinstance(recipe.get("cooking_time"), bool)
+    ]
 
-    min_time = min(cooking_time)
-    max_time = max(cooking_time)
+    min_time = min(cooking_times) if cooking_times else None
+    max_time = max(cooking_times) if cooking_times else None
 
     for recipe in recommendations:
 
-        if max_time == min_time:
+        recipe_time = recipe.get("cooking_time")
+
+        if recipe_time is None or min_time is None:
+            time_score = 0
+        elif max_time == min_time:
             time_score = 100
         else:
-            time_score = ((max_time - recipe["cooking_time"]) / (max_time - min_time)) * 100
+            time_score = (
+                (max_time - recipe_time) / (max_time - min_time)
+            ) * 100
 
         recommendation_score = (recipe["match_percentage"] * 0.8 + time_score * 0.2)
 
@@ -113,6 +133,8 @@ def recommend_recipes(user_ingredients, max_cooking_time = None, recipes = None,
             ai_similarity = calculate_recipe_similarity(user_ingredients, recipe)
             ai_score = max(0, ai_similarity * 100)
 
+            recommendation_score = (recommendation_score * 0.7 + ai_score * 0.3)
+
         recipe["time_score"] = round(time_score, 2)
         recipe["ai_score"] = round(ai_score, 2)
         recipe["recommendation_score"] = round(recommendation_score, 2)
@@ -121,7 +143,9 @@ def recommend_recipes(user_ingredients, max_cooking_time = None, recipes = None,
         key = lambda recipe: (
             -recipe["recommendation_score"],
             -recipe["match_percentage"],
-            recipe["cooking_time"]
+            recipe.get("cooking_time")
+            if recipe.get("cooking_time") is not None
+            else float("inf")
         )
     )
 
