@@ -13,20 +13,145 @@ model = SentenceTransformer(
 
 
 # Known ingredient synonyms
+
 INGREDIENT_ALIASES = {
+    # Vegetable synonyms
     "aubergine": "eggplant",
     "courgette": "zucchini",
-    "coriander": "cilantro"
+    "coriander": "cilantro",
+    "garbanzo beans": "chickpeas",
+    "chickpea": "chickpeas",
+    "spring onion": "green onion",
+    "scallion": "green onion",
+
+    # Chili variations
+    "chilli": "chili",
+    "chilli pepper": "chili pepper",
+
+    # Egg variations
+    "eggs": "egg",
+    "egg yolks": "egg yolk",
+    "egg whites": "egg white",
+
+    # Other common variations
+    "ground beef": "minced beef",
+    "powdered sugar": "icing sugar"
 }
 
+def singularize_ingredient(ingredient):
+    """Convert common English plural ingredient names to singular."""
+
+    words = ingredient.split()
+
+    if not words:
+        return ingredient
+
+    word = words[-1]
+
+    # Common irregular plurals
+    irregular_plurals = {
+        "leaves": "leaf",
+        "loaves": "loaf",
+        "mice": "mouse",
+        "teeth": "tooth",
+        "feet": "foot",
+        "men": "man",
+        "women": "woman",
+        "children": "child"
+    }
+
+    if word in irregular_plurals:
+        words[-1] = irregular_plurals[word]
+
+    # Berries -> berry, cherries -> cherry
+    elif len(word) > 4 and word.endswith("ies"):
+        words[-1] = word[:-3] + "y"
+
+    # Tomatoes -> tomato, potatoes -> potato
+    elif len(word) > 4 and word.endswith("oes"):
+        words[-1] = word[:-2]
+
+    # Dishes -> dish, boxes -> box, matches -> match
+    elif len(word) > 4 and word.endswith(("ches", "shes", "xes", "zes")):
+        words[-1] = word[:-2]
+
+    # Onions -> onion, carrots -> carrot
+    elif (
+        len(word) > 3
+        and word.endswith("s")
+        and not word.endswith(("ss", "us", "is"))
+    ):
+        words[-1] = word[:-1]
+
+    return " ".join(words)
 
 def normalize_ingredient(ingredient):
     ingredient = ingredient.strip().lower()
+    ingredient = " ".join(ingredient.split())
 
+    # Apply known aliases first
+    ingredient = INGREDIENT_ALIASES.get(
+        ingredient,
+        ingredient
+    )
+
+    # Convert common plural forms to singular
+    ingredient = singularize_ingredient(ingredient)
+
+    # Apply aliases once more after singularization
     return INGREDIENT_ALIASES.get(
         ingredient,
         ingredient
     )
+
+
+def ingredient_match_score(user_ingredient, recipe_ingredient):
+    """
+    Return ingredient matching score:
+    1.0 = exact match
+    0.5 = partial match
+    0.0 = no match
+    """
+
+    user_ingredient = normalize_ingredient(user_ingredient)
+    recipe_ingredient = normalize_ingredient(recipe_ingredient)
+
+    # Exact match
+    if user_ingredient == recipe_ingredient:
+        return 1.0
+
+    # General and specific egg parts partially match
+    egg_parts = ("egg yolk", "egg white")
+
+    if user_ingredient == "egg" and recipe_ingredient in egg_parts:
+        return 0.5
+
+    if recipe_ingredient == "egg" and user_ingredient in egg_parts:
+        return 0.5
+
+    # General cheese matches specific cheese varieties partially
+    if user_ingredient == "cheese":
+        if "cheese" in recipe_ingredient:
+            return 0.5
+
+    # Specific cheese can partially match general cheese
+    if recipe_ingredient == "cheese":
+        if "cheese" in user_ingredient:
+            return 0.5
+
+    return 0.0
+
+
+def ingredients_match(user_ingredient, recipe_ingredient):
+    """
+    Backward-compatible boolean matching function.
+    """
+
+    return ingredient_match_score(
+        user_ingredient,
+        recipe_ingredient
+    ) > 0
+
 
 def get_embedding(ingredient):
 
@@ -179,5 +304,28 @@ if __name__ == "__main__":
             )
 
     print("\nCached Recipes:", len(RECIPE_EMBEDDING_CACHE))
+
+print("\n" + "=" * 50)
+print("RAW EMBEDDING SIMILARITY TEST")
+print("=" * 50)
+
+similarity_tests = [
+    ("chickpeas", "garbanzo beans"),
+    ("red onion", "onion"),
+    ("lime", "lemon"),
+    ("spinach", "lettuce"),
+    ("potato", "chocolate")
+]
+
+for ingredient1, ingredient2 in similarity_tests:
+    score = calculate_similarity(
+        ingredient1,
+        ingredient2
+    )
+
+    print(
+        f"{ingredient1} vs {ingredient2}: "
+        f"{score:.4f}"
+    )
 
 
