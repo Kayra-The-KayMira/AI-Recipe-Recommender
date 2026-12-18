@@ -1,27 +1,35 @@
 """Flask backend for the AI Recipe Recommender.
 
-Bu dosya frontend (HTML/JS) ile öneri algoritmasını (recommender.py) birbirine bağlar.
+This file connects the frontend (HTML/JS) with the recommendation algorithm (recommender.py).
+Recipes are loaded from the real dataset in the dataset/ folder with data_loader.py.
 
-API özeti (ayrıntı: docs/api_contract.md):
-    GET  /api/health      -> sunucu çalışıyor mu?
-    GET  /api/categories  -> filtrede gösterilecek kategori listesi
-    POST /api/recommend   -> malzemelere göre tarif önerisi
+API summary (details: docs/api_contract.md):
+    GET  /api/health      -> is the server running?
+    GET  /api/categories  -> category list for the filter
+    POST /api/recommend   -> recipe recommendations based on ingredients
 """
+
+import logging
 
 from flask import Flask, jsonify, render_template, request
 
-from data_processing import clean_recipes, load_recipes
+from data_loader import load_recipes
 from recommender import recommend_recipes
 
+logger = logging.getLogger(__name__)
+
 # ---------------------------------------------------------------------------
-# Ayarlar
+# Settings
 # ---------------------------------------------------------------------------
 
-MAX_INGREDIENTS = 50          # bir istekte en fazla kaç malzeme
-MAX_INGREDIENT_LENGTH = 60    # bir malzeme adı en fazla kaç karakter
+MAX_INGREDIENTS = 50          # maximum number of ingredients per request
+MAX_INGREDIENT_LENGTH = 60    # maximum length of one ingredient name
+DEFAULT_LIMIT = 50            # how many recipes to return when no limit is given
+MAX_LIMIT = 100               # highest limit a client may request
+AI_POOL_SIZE = 100            # compute the AI score for this many best candidates
+PAGE_LIMIT = 50               # maximum number of recipes shown on the home page
 
-# Vegan / vejetaryen filtresi için basit anahtar kelime listeleri.
-# (Veri setinde "vegan" alanı olmadığı için malzeme adına bakıyoruz.)
+# Simple keyword lists used when a recipe has no tags in the dataset.
 MEAT_WORDS = {
     "chicken", "beef", "meat", "pork", "lamb", "turkey", "ham", "bacon",
     "sausage", "fish", "tuna", "salmon", "shrimp", "anchovy", "anchovies",
@@ -33,11 +41,11 @@ ANIMAL_PRODUCT_WORDS = {
 
 
 # ---------------------------------------------------------------------------
-# Yardımcı fonksiyonlar
+# Helper functions
 # ---------------------------------------------------------------------------
 
 class ApiError(Exception):
-    """Kullanıcıya düzgün bir hata mesajı döndürmek için kullanılır."""
+    """Used to return a clear error message to the client."""
 
     def __init__(self, code, message, status=400):
         super().__init__(message)
@@ -47,7 +55,7 @@ class ApiError(Exception):
 
 
 def error_response(code, message, status):
-    """Tüm hatalar aynı JSON biçiminde döner."""
+    """Every error is returned in the same JSON format."""
     return jsonify({"error": {"code": code, "message": message}}), status
 
 
@@ -55,13 +63,24 @@ def _words(ingredient):
     return set(ingredient.lower().split())
 
 
+def _tags(recipe):
+    tags = recipe.get("tags")
+    return set(tags) if isinstance(tags, (list, tuple, set)) else None
+
+
 def is_vegetarian(recipe):
-    """Tarifte et / balık yoksa True."""
+    """Is the recipe vegetarian? Uses the dataset tag if present, otherwise ingredient names."""
+    tags = _tags(recipe)
+    if tags is not None:
+        return "vegetarian" in tags or "vegan" in tags
     return not any(_words(i) & MEAT_WORDS for i in recipe.get("ingredients", []))
 
 
 def is_vegan(recipe):
-    """Tarifte et, balık ve hayvansal ürün yoksa True."""
+    """Is the recipe vegan? Uses the dataset tag if present, otherwise ingredient names."""
+    tags = _tags(recipe)
+    if tags is not None:
+        return "vegan" in tags
     if not is_vegetarian(recipe):
         return False
     return not any(
@@ -69,13 +88,43 @@ def is_vegan(recipe):
     )
 
 
-def parse_ingredients(value):
-    """Gelen malzemeleri kontrol edip temiz bir listeye çevirir.
+def normalize_recipe(recipe):
+    """Prepares a recipe for the API and the page.
 
-    Hem ["egg", "cheese"] hem de "egg, cheese" kabul edilir.
+    data_loader returns the cooking steps as a list; the page and the API expect a
+    single text, so the steps are joined.
+    """
+    steps = recipe.get("instructions")
+    if isinstance(steps, (list, tuple)):
+        steps = " ".join(s.strip() for s in steps if isinstance(s, str) and s.strip())
+    if not isinstance(steps, str):
+        steps = ""
+    prepared = dict(recipe)
+    prepared["instructions"] = steps.strip()
+    return prepared
+
+
+def load_dataset():
+    """Loads the real dataset with data_loader. Returns an empty list on failure."""
+    try:
+        raw = load_recipes()
+    except (OSError, ValueError, KeyError, TypeError):
+        logger.exception("Recipe dataset could not be loaded (check the dataset/ folder)")
+        return []
+    return [
+        normalize_recipe(r)
+        for r in raw
+        if isinstance(r, dict) and r.get("name") and r.get("ingredients")
+    ]
+
+
+def parse_ingredients(value):
+    """Validates the incoming ingredients and turns them into a clean list.
+
+    Both ["egg", "cheese"] and "egg, cheese" are accepted.
     """
     if value is None:
-        raise ApiError("missing_ingredients", "'ingredients' alanı zorunludur.")
+        raise ApiError("missing_ingredients", "The 'ingredients' field is required.")
 
     if isinstance(value, str):
         value = value.split(",")
@@ -83,14 +132,14 @@ def parse_ingredients(value):
     if not isinstance(value, list):
         raise ApiError(
             "invalid_ingredients",
-            "'ingredients' bir liste (veya virgülle ayrılmış metin) olmalıdır.",
+            "'ingredients' must be a list (or comma-separated text).",
         )
 
     cleaned = []
     for item in value:
         if not isinstance(item, str):
             raise ApiError(
-                "invalid_ingredients", "Her malzeme metin (string) olmalıdır."
+                "invalid_ingredients", "Every ingredient must be text (a string)."
             )
         item = " ".join(item.split()).lower()
         if not item:
@@ -98,59 +147,77 @@ def parse_ingredients(value):
         if len(item) > MAX_INGREDIENT_LENGTH:
             raise ApiError(
                 "invalid_ingredients",
-                f"Bir malzeme adı en fazla {MAX_INGREDIENT_LENGTH} karakter olabilir.",
+                f"An ingredient name can have at most {MAX_INGREDIENT_LENGTH} characters.",
             )
         if item not in cleaned:
             cleaned.append(item)
 
     if not cleaned:
-        raise ApiError("empty_ingredients", "En az bir malzeme girmelisiniz.")
+        raise ApiError("empty_ingredients", "Enter at least one ingredient.")
 
     if len(cleaned) > MAX_INGREDIENTS:
         raise ApiError(
             "too_many_ingredients",
-            f"En fazla {MAX_INGREDIENTS} malzeme girilebilir.",
+            f"At most {MAX_INGREDIENTS} ingredients are allowed.",
         )
 
     return cleaned
 
 
 def parse_max_time(value):
-    """max_cooking_time alanını kontrol eder (boşsa None döner)."""
+    """Validates max_cooking_time (returns None when empty)."""
     if value is None or value == "":
         return None
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ApiError(
             "invalid_max_cooking_time",
-            "'max_cooking_time' bir sayı (dakika) olmalıdır.",
+            "'max_cooking_time' must be a number (minutes).",
         )
     if value <= 0:
         raise ApiError(
             "invalid_max_cooking_time",
-            "'max_cooking_time' sıfırdan büyük olmalıdır.",
+            "'max_cooking_time' must be greater than zero.",
+        )
+    return value
+
+
+def parse_limit(value):
+    """Validates limit (returns the default when empty)."""
+    if value is None:
+        return DEFAULT_LIMIT
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ApiError("invalid_limit", "'limit' must be an integer.")
+    if not 1 <= value <= MAX_LIMIT:
+        raise ApiError(
+            "invalid_limit", f"'limit' must be between 1 and {MAX_LIMIT}."
         )
     return value
 
 
 def parse_flag(data, name):
-    """vegan / vegetarian gibi true-false alanlarını kontrol eder."""
+    """Validates true/false fields such as vegan and vegetarian."""
     value = data.get(name, False)
     if value is None:
         return False
     if not isinstance(value, bool):
-        raise ApiError(f"invalid_{name}", f"'{name}' true veya false olmalıdır.")
+        raise ApiError(f"invalid_{name}", f"'{name}' must be true or false.")
     return value
 
 
 def format_recipe(recipe):
-    """Algoritmanın çıktısından frontend'in ihtiyacı olan alanları seçer."""
+    """Picks the fields the frontend needs from the algorithm output."""
     return {
+        "id": recipe.get("id"),
         "name": recipe.get("name"),
         "category": recipe.get("category"),
+        "cuisine": recipe.get("cuisine"),
         "servings": recipe.get("servings"),
-        "cooking_time": recipe.get("cooking_time"),
+        "cooking_time": recipe.get("cooking_time"),  # null when unknown
+        "summary": recipe.get("summary"),
         "instructions": recipe.get("instructions"),
         "ingredients": recipe.get("ingredients", []),
+        "allergens": recipe.get("allergens", []),
+        "tags": recipe.get("tags", []),
         "matching_ingredients": recipe.get("matching_ingredients", []),
         "missing_ingredients": recipe.get("missing_ingredients", []),
         "match_percentage": recipe.get("match_percentage"),
@@ -162,50 +229,92 @@ def format_recipe(recipe):
 
 
 # ---------------------------------------------------------------------------
-# Uygulama fabrikası
+# Application factory
 # ---------------------------------------------------------------------------
 
-def create_app(recipes=None, use_ai=True):
-    """Flask uygulamasını oluşturur.
+def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
+    """Creates the Flask application.
 
-    recipes : test için hazır tarif listesi verilebilir (None ise recipes.json okunur)
-    use_ai  : False ise embedding modeli kullanılmaz (testler için hızlı)
+    recipes      : a ready-made recipe list for tests (if None, dataset/ is read)
+    use_ai       : if False the embedding model is not used (fast for tests)
+    ai_pool_size : the AI score is computed only for this many best recipes
+                   (if 0 or None it is computed for all matching recipes)
     """
     app = Flask(__name__)
-    app.json.ensure_ascii = False  # Türkçe karakterler bozulmasın
+    app.json.ensure_ascii = False  # keep non-ASCII characters readable
 
     if recipes is None:
-        recipes = clean_recipes(load_recipes())
+        recipes = load_dataset()
+    else:
+        recipes = [normalize_recipe(r) for r in recipes]
 
     app.config["RECIPES"] = recipes
     app.config["USE_AI"] = use_ai
+    app.config["AI_POOL_SIZE"] = ai_pool_size
 
     def get_recipes():
         data = app.config["RECIPES"]
         if not data:
             raise ApiError(
                 "data_unavailable",
-                "Tarif verisi yüklenemedi. recipes.json dosyasını kontrol edin.",
+                "The recipe data could not be loaded. Check the dataset/ folder "
+                "(en.jsonl and recipes.jsonl).",
                 503,
             )
         return data
 
+    def rank(ingredients, max_time, candidates, limit):
+        """Runs the algorithm. Returns (ranked recipes, total matches)."""
+        pool_size = app.config["AI_POOL_SIZE"]
+
+        if not app.config["USE_AI"]:
+            ranked = recommend_recipes(
+                ingredients, max_cooking_time=max_time,
+                recipes=candidates, use_ai=False,
+            )
+            return ranked, len(ranked)
+
+        if not pool_size:
+            ranked = recommend_recipes(
+                ingredients, max_cooking_time=max_time,
+                recipes=candidates, use_ai=True,
+            )
+            return ranked, len(ranked)
+
+        # Stage 1: fast ranking (no model). Stage 2: the AI score is
+        # computed only for the best candidates, so the first request stays fast.
+        first = recommend_recipes(
+            ingredients, max_cooking_time=max_time,
+            recipes=candidates, use_ai=False,
+        )
+        if not first:
+            return [], 0
+        pool = first[:max(pool_size, limit)]
+        ranked = recommend_recipes(
+            ingredients, max_cooking_time=max_time,
+            recipes=pool, use_ai=True,
+        )
+        return ranked, len(first)
+
     def run_recommendation(ingredients, max_time=None, category=None,
-                           vegetarian=False, vegan=False):
-        """Filtreleri uygular, algoritmayı çalıştırır, sonucu döndürür."""
+                           vegetarian=False, vegan=False, limit=DEFAULT_LIMIT):
+        """Applies the filters and runs the algorithm. Returns (recipes, total)."""
         candidates = get_recipes()
 
         if category:
-            known = {r["category"].lower(): r["category"] for r in candidates}
+            known = {
+                r["category"].lower(): r["category"]
+                for r in candidates if r.get("category")
+            }
             if category.strip().lower() not in known:
                 raise ApiError(
                     "invalid_category",
-                    "Bilinmeyen kategori. Geçerli kategoriler: "
+                    "Unknown category. Valid categories: "
                     + ", ".join(sorted(known.values())),
                 )
             candidates = [
                 r for r in candidates
-                if r["category"].lower() == category.strip().lower()
+                if (r.get("category") or "").lower() == category.strip().lower()
             ]
 
         if vegan:
@@ -214,30 +323,25 @@ def create_app(recipes=None, use_ai=True):
             candidates = [r for r in candidates if is_vegetarian(r)]
 
         if not candidates:
-            return []
+            return [], 0
 
         try:
-            results = recommend_recipes(
-                ingredients,
-                max_cooking_time=max_time,
-                recipes=candidates,
-                use_ai=app.config["USE_AI"],
-            )
-        except Exception:  # algoritma beklenmedik şekilde patlarsa
-            app.logger.exception("Öneri algoritması hata verdi")
+            ranked, total = rank(ingredients, max_time, candidates, limit)
+        except Exception:  # if the algorithm fails unexpectedly
+            app.logger.exception("The recommendation algorithm failed")
             raise ApiError(
                 "recommendation_failed",
-                "Öneri hesaplanırken bir hata oluştu.",
+                "An error occurred while computing recommendations.",
                 500,
             )
 
-        return [format_recipe(r) for r in results]
+        return [format_recipe(r) for r in ranked[:limit]], total
 
-    # ----------------------------- Sayfa ----------------------------------
+    # ----------------------------- Page ----------------------------------
 
     @app.route("/", methods=["GET", "POST"])
     def index():
-        """Ana sayfa. (Frontend tamamlanınca fetch ile /api/recommend'i kullanacak.)"""
+        """Home page. When the form is submitted it computes and shows recommendations."""
         recipes_out = []
         ingredients_input = ""
 
@@ -245,9 +349,11 @@ def create_app(recipes=None, use_ai=True):
             ingredients_input = request.form.get("ingredients", "")
             try:
                 ingredients = parse_ingredients(ingredients_input)
-                recipes_out = run_recommendation(ingredients)
+                recipes_out, _total = run_recommendation(
+                    ingredients, limit=PAGE_LIMIT
+                )
             except ApiError:
-                recipes_out = []  # hatalı girdide boş sonuç göster
+                recipes_out = []  # show no results for invalid input
 
         return render_template(
             "index.html",
@@ -263,7 +369,7 @@ def create_app(recipes=None, use_ai=True):
 
     @app.get("/api/categories")
     def categories():
-        cats = sorted({r["category"] for r in get_recipes()})
+        cats = sorted({r["category"] for r in get_recipes() if r.get("category")})
         return jsonify({"categories": cats})
 
     @app.post("/api/recommend")
@@ -272,30 +378,32 @@ def create_app(recipes=None, use_ai=True):
         if data is None:
             raise ApiError(
                 "invalid_json",
-                "İstek gövdesi geçerli bir JSON olmalıdır "
+                "The request body must be valid JSON "
                 "(Content-Type: application/json).",
             )
         if not isinstance(data, dict):
-            raise ApiError("invalid_json", "JSON bir nesne ({...}) olmalıdır.")
+            raise ApiError("invalid_json", "The JSON must be an object ({...}).")
 
         ingredients = parse_ingredients(data.get("ingredients"))
         max_time = parse_max_time(data.get("max_cooking_time"))
+        limit = parse_limit(data.get("limit"))
         category = data.get("category")
         if category is not None and not isinstance(category, str):
-            raise ApiError("invalid_category", "'category' metin olmalıdır.")
+            raise ApiError("invalid_category", "'category' must be text.")
         vegetarian = parse_flag(data, "vegetarian")
         vegan = parse_flag(data, "vegan")
 
-        results = run_recommendation(
+        results, total = run_recommendation(
             ingredients,
             max_time=max_time,
             category=category or None,
             vegetarian=vegetarian,
             vegan=vegan,
+            limit=limit,
         )
-        return jsonify({"count": len(results), "recipes": results})
+        return jsonify({"count": len(results), "total": total, "recipes": results})
 
-    # --------------------------- Hata yönetimi ----------------------------
+    # --------------------------- Error handling ----------------------------
 
     @app.errorhandler(ApiError)
     def handle_api_error(err):
@@ -303,17 +411,17 @@ def create_app(recipes=None, use_ai=True):
 
     @app.errorhandler(404)
     def handle_404(_err):
-        return error_response("not_found", "Böyle bir adres yok.", 404)
+        return error_response("not_found", "This address does not exist.", 404)
 
     @app.errorhandler(405)
     def handle_405(_err):
         return error_response(
-            "method_not_allowed", "Bu adres bu istek türünü desteklemiyor.", 405
+            "method_not_allowed", "This address does not support this request method.", 405
         )
 
     @app.errorhandler(500)
     def handle_500(_err):
-        return error_response("server_error", "Sunucuda beklenmedik bir hata oluştu.", 500)
+        return error_response("server_error", "An unexpected server error occurred.", 500)
 
     return app
 
