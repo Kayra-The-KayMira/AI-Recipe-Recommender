@@ -305,27 +305,27 @@ if __name__ == "__main__":
 
     print("\nCached Recipes:", len(RECIPE_EMBEDDING_CACHE))
 
-print("\n" + "=" * 50)
-print("RAW EMBEDDING SIMILARITY TEST")
-print("=" * 50)
+    print("\n" + "=" * 50)
+    print("RAW EMBEDDING SIMILARITY TEST")
+    print("=" * 50)
 
-similarity_tests = [
-    ("chickpeas", "garbanzo beans"),
-    ("red onion", "onion"),
-    ("lime", "lemon"),
-    ("spinach", "lettuce"),
-    ("potato", "chocolate")
-]
+    similarity_tests = [
+        ("chickpeas", "garbanzo beans"),
+        ("red onion", "onion"),
+        ("lime", "lemon"),
+        ("spinach", "lettuce"),
+        ("potato", "chocolate")
+    ]
 
-for ingredient1, ingredient2 in similarity_tests:
-    score = calculate_similarity(
-        ingredient1,
-        ingredient2
-    )
+    for ingredient1, ingredient2 in similarity_tests:
+        score = calculate_similarity(
+            ingredient1,
+            ingredient2
+        )
 
-    print(
-        f"{ingredient1} vs {ingredient2}: "
-        f"{score:.4f}"
-    )
+        print(
+            f"{ingredient1} vs {ingredient2}: "
+            f"{score:.4f}"
+        )
 
 
