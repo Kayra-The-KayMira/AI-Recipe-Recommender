@@ -2,3 +2,4 @@ flask
 sentence-transformers
 scikit-learn
 numpy
+pytest
