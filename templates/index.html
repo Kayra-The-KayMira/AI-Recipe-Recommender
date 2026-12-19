@@ -29,7 +29,7 @@
             <button type="submit">Find recipes</button>
         </form>
 
-        <div id="steps" class="examples">
+        <div id="steps" class="examples"{% if recipes %} hidden{% endif %}>
             <span>Not sure where to start? Try</span>
             <button type="button" data-example="egg, cheese, tomato">egg, cheese, tomato</button>
             <button type="button" data-example="pasta, tomato, garlic">pasta, tomato, garlic</button>
@@ -38,7 +38,7 @@
     </section>
 
     <main class="container">
-        <section id="results" hidden>
+        <section id="results"{% if not recipes %} hidden{% endif %}>
             <div class="filters">
                 <label>
                     Cooking time
@@ -68,7 +68,35 @@
             </div>
 
             <p id="status" class="status" role="status" aria-live="polite"></p>
-            <div id="recipe-grid" class="recipe-grid"></div>
+            <div id="recipe-grid" class="recipe-grid">
+                {# Server-side copy of the results (used when the form is sent without JavaScript) #}
+                {% for recipe in recipes %}
+                <article class="dish no-photo{% if loop.first %} dish-top{% endif %}">
+                    <div class="dish-body">
+                        {% if loop.first %}<p class="top-pick">Top pick</p>{% endif %}
+                        <h3 class="dish-line">
+                            <span class="dish-name">{{ recipe.name }}</span>
+                            <span class="dish-leader" aria-hidden="true"></span>
+                            <span class="dish-time">{{ recipe.cooking_time }} min</span>
+                        </h3>
+                        <p class="dish-meta">
+                            {% if recipe.category %}<span>{{ recipe.category }}</span>{% endif %}
+                            {% if recipe.servings %}<span>Serves {{ recipe.servings }}</span>{% endif %}
+                            <span class="dish-match">{{ recipe.match_percentage | round | int }}% match</span>
+                        </p>
+                        {% if recipe.instructions %}<p class="dish-desc">{{ recipe.instructions }}</p>{% endif %}
+                        {% if recipe.matching_ingredients %}
+                        <p class="dish-list"><strong>You have</strong> {{ recipe.matching_ingredients | join(", ") }}</p>
+                        {% endif %}
+                        {% if recipe.missing_ingredients %}
+                        <p class="dish-list dish-missing"><strong>Missing</strong> {{ recipe.missing_ingredients | join(", ") }}</p>
+                        {% else %}
+                        <p class="dish-list dish-complete">You have everything this recipe needs.</p>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
         </section>
     </main>
 
