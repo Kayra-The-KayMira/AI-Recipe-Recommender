@@ -1,11 +1,10 @@
-
 # Recipe Dataset - Data Source Documentation
 
 ## 1. Dataset Overview
 
 The AI Recipe Recommender project uses a recipe dataset containing 1,561 recipes.
 
-The dataset is used for recipe recommendation, ingredient-based search, data processing, and similarity calculations.
+The dataset is used for recipe recommendation, ingredient-based search, data processing, and AI-based similarity calculations.
 
 ## 2. Data Source
 
@@ -14,6 +13,7 @@ The project uses data obtained from the Open Recipe Corpus.
 The dataset includes recipe information collected from Wikibooks recipe sources.
 
 Source repository:
+
 https://github.com/open-recipe-corpus/open-recipe-corpus
 
 The original source files are stored in the `dataset/` directory.
@@ -23,68 +23,92 @@ The dataset files used in this project are:
 - `dataset/recipes.jsonl`
 - `dataset/en.jsonl`
 
-Original source attribution and licensing information should be preserved when redistributing the dataset.
+Original source attribution and licensing information must be preserved when redistributing the dataset.
 
 ## 3. Dataset Structure
 
-The processed recipe data contains the following fields:
+The cleaned recipe data contains the following fields:
 
 | Field | Description |
 |---|---|
 | id | Unique recipe identifier |
-| name | Name of the recipe |
-| ingredients | List of recipe ingredients |
+| name | Cleaned English recipe title |
+| original_name | Original recipe title from the source |
+| title_needs_review | Indicates whether the title requires manual review |
+| ingredients | List of normalized ingredient names |
 | summary | Short recipe description |
-| instructions | Preparation instructions |
+| instructions | Recipe preparation instructions |
 | cooking_time | Total preparation and cooking time in minutes |
 | category | Recipe category |
 | servings | Number of servings |
+| cuisine | Cuisine information, when available |
+| allergens | List of allergens, when available |
+| tags | Recipe tags, when available |
+
+Recipe IDs are preserved during processing to maintain consistent recipe identification.
 
 ## 4. Data Format
 
 The original source data is stored in JSONL format.
 
-The processed dataset is stored in JSON format.
+The processed recipe dataset is stored in JSON format.
 
 Files:
 
 - `dataset/recipes.jsonl`
 - `dataset/en.jsonl`
-- `recipes.json`
+- `recipes_cleaned.json`
+- `titles_to_review.json`
 
 Each line in the JSONL files represents a separate JSON record.
 
-The processed `recipes.json` file contains a list of recipe objects.
+The `recipes_cleaned.json` file contains a list of cleaned recipe objects.
 
-## 5. Data Cleaning and Processing
+The `titles_to_review.json` file contains recipe titles that require additional manual verification.
 
-The `data_processing.py` module is responsible for loading, processing, and cleaning recipe data.
+## 5. Data Loading and Processing
 
-The data processing operations include:
+The project uses two main Python modules:
 
-- Reading JSONL files.
-- Matching recipe records using their IDs.
-- Cleaning ingredient names.
-- Converting recipe instructions into text.
-- Calculating total cooking time from preparation and cooking times.
-- Validating serving information.
-- Assigning a default category when category information is missing.
-- Removing duplicate recipes.
-- Checking missing recipe fields.
+### data_loader.py
+
+Responsible for:
+
+- Reading the original JSONL files.
+- Matching English recipe records with metadata using recipe IDs.
+- Extracting ingredient names.
+- Calculating total cooking time.
+- Loading the processed dataset from `recipes_cleaned.json`.
+
+### data_processing.py
+
+Responsible for:
+
+- Cleaning and standardizing recipe information.
+- Normalizing ingredient names.
+- Converting recipe instructions into readable text.
+- Selecting the most likely English title from bilingual recipe names.
+- Preserving original recipe names.
+- Marking uncertain titles for manual review.
+- Applying explicitly defined spelling corrections.
+- Validating cooking time and serving information.
+- Preserving recipe IDs and available metadata.
+- Saving the cleaned dataset separately without modifying original source files.
+
+Recipes with missing cooking time or serving information are retained whenever the other required recipe information is valid.
 
 ## 6. Dataset Statistics
 
-- Total processed recipes: 1,561
-- Duplicate recipes removed: 0
-- Recipes with cooking time: 1,412
+Latest processing results:
+
+- Total loaded recipes: 1,561
+- Total cleaned recipes: 1,561
+- Recipes removed: 0
+- Titles marked for manual review: 295
 - Recipes without cooking time: 149
-- Missing summaries: 0
-- Missing instructions: 0
-- Missing categories: 0
-- Missing ingredients: 0
-- Language: English
-- Original format: JSONL
-- Processed format: JSON
+- Recipes with available cooking time: 1,412
+
+The title review flag identifies recipes whose English title selection may require additional verification. It does not necessarily indicate an incorrect title.
 
 ## 7. Embedding Preparation
 
@@ -96,15 +120,22 @@ The model used is:
 
 Each recipe is represented by a 384-dimensional embedding vector.
 
-The generated vectors are stored in:
+Recipe text can include:
 
-`recipe_embeddings.npy`
+- Recipe name
+- Ingredients
+- Summary
+- Instructions
+- Category
 
-These embeddings are used to calculate recipe similarity with cosine similarity.
+The generated embeddings are used to calculate semantic similarity between recipes and user ingredient information.
 
 ## 8. Dataset Limitations
 
 - Some recipes do not contain cooking time information.
+- Some recipe titles require manual verification.
+- Automated title selection is based on language indicators and known vocabulary; it is not a full translation system.
+- Spelling corrections are limited to explicitly defined replacements.
 - Recipe similarity scores do not guarantee that two recipes are interchangeable.
 - The dataset is limited by the information available in its original sources.
 - Original source licensing and attribution requirements must be respected.

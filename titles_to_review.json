@@ -1,0 +1,1477 @@
+[
+    {
+        "id": "plwb:13675",
+        "original_name": "Saffron sauce (Sos szafranowy)",
+        "current_name": "Saffron Sauce"
+    },
+    {
+        "id": "plwb:13742",
+        "original_name": "Żur postny (Lenten sour rye soup)",
+        "current_name": "Żur Postny"
+    },
+    {
+        "id": "plwb:13745",
+        "original_name": "Exquisite button mushroom soup (Wykwintna zupa pieczarkowa)",
+        "current_name": "Exquisite Button Mushroom Soup"
+    },
+    {
+        "id": "plwb:13747",
+        "original_name": "Zupa z kapusty pekińskiej (Napa cabbage soup)",
+        "current_name": "Zupa Z Kapusty Pekińskiej"
+    },
+    {
+        "id": "plwb:13991",
+        "original_name": "Benedictine soup (Zupa benedyktyńska)",
+        "current_name": "Benedictine Soup"
+    },
+    {
+        "id": "plwb:14171",
+        "original_name": "Pstrąg w folii (foil-baked trout)",
+        "current_name": "Pstrąg W Folii"
+    },
+    {
+        "id": "plwb:14310",
+        "original_name": "Tomato tartlets (Tartaletki z pomidorami)",
+        "current_name": "Tomato Tartlets"
+    },
+    {
+        "id": "plwb:1456",
+        "original_name": "Lithuanian apple cheese (Ser jabłkowy)",
+        "current_name": "Lithuanian Apple Cheese"
+    },
+    {
+        "id": "plwb:14639",
+        "original_name": "Souvlaki (Suwlaki)",
+        "current_name": "Souvlaki"
+    },
+    {
+        "id": "plwb:14695",
+        "original_name": "Italian-style roast veal (Pieczeń cielęca po włosku)",
+        "current_name": "Italian-Style Roast Veal"
+    },
+    {
+        "id": "plwb:14947",
+        "original_name": "Fish schnitzels (Sznycle z ryby)",
+        "current_name": "Fish Schnitzels"
+    },
+    {
+        "id": "plwb:15326",
+        "original_name": "Knedle ze śliwkami (plum dumplings)",
+        "current_name": "Knedle Ze Śliwkami"
+    },
+    {
+        "id": "plwb:15574",
+        "original_name": "Baked eggplants (Zapiekane bakłażany)",
+        "current_name": "Baked Eggplants"
+    },
+    {
+        "id": "plwb:15683",
+        "original_name": "Eggplant casserole (Zapiekanka z bakłażanów)",
+        "current_name": "Eggplant Casserole"
+    },
+    {
+        "id": "plwb:15763",
+        "original_name": "Grilled zander (Sandacz z rusztu)",
+        "current_name": "Grilled Zander"
+    },
+    {
+        "id": "plwb:15968",
+        "original_name": "Smoked mackerel salad (Sałatka z wędzonej makreli)",
+        "current_name": "Smoked Mackerel Salad"
+    },
+    {
+        "id": "plwb:16031",
+        "original_name": "Bajgus torte (Tort Bajgus)",
+        "current_name": "Bajgus Torte"
+    },
+    {
+        "id": "plwb:16118",
+        "original_name": "Krokodyle łzy (Ginger and lemon nalewka)",
+        "current_name": "Krokodyle Łzy"
+    },
+    {
+        "id": "plwb:16428",
+        "original_name": "Ciastka andrzejkowe (Polish St. Andrew's Day fortune cookies)",
+        "current_name": "Ciastka Andrzejkowe"
+    },
+    {
+        "id": "plwb:16989",
+        "original_name": "Kawa mrożona (iced coffee with whipped cream)",
+        "current_name": "Kawa Mrożona"
+    },
+    {
+        "id": "plwb:16990",
+        "original_name": "Kotlety z kaszy jęczmiennej (Barley groats and mushroom cutlets)",
+        "current_name": "Kotlety Z Kaszy Jęczmiennej"
+    },
+    {
+        "id": "plwb:17583",
+        "original_name": "Korniszony (cornichons / pickled baby gherkins)",
+        "current_name": "Korniszony"
+    },
+    {
+        "id": "plwb:17714",
+        "original_name": "Naleśniki z czereśniami (sweet cherry crepes)",
+        "current_name": "Naleśniki Z Czereśniami"
+    },
+    {
+        "id": "plwb:17747",
+        "original_name": "Beer-battered vegetables (Warzywa w cieście piwnym)",
+        "current_name": "Beer-Battered Vegetables"
+    },
+    {
+        "id": "plwb:17769",
+        "original_name": "Malakoff Torte (Bomba Malakoff)",
+        "current_name": "Malakoff Torte"
+    },
+    {
+        "id": "plwb:17770",
+        "original_name": "Bomba z kremem (Strawberry cream bombe)",
+        "current_name": "Bomba Z Kremem"
+    },
+    {
+        "id": "plwb:17826",
+        "original_name": "Zrazy cielęce (veal roulades)",
+        "current_name": "Zrazy Cielęce"
+    },
+    {
+        "id": "plwb:17906",
+        "original_name": "Kasza trzebiatowska po rycersku (Trzebiatów knight-style barley with pork and pork belly)",
+        "current_name": "Kasza Trzebiatowska Po Rycersku"
+    },
+    {
+        "id": "plwb:17996",
+        "original_name": "Rolmopsy z musztardą (rollmops with mustard)",
+        "current_name": "Rolmopsy Z Musztardą"
+    },
+    {
+        "id": "plwb:18042",
+        "original_name": "Aphrodite's Smile (Uśmiech Afrodyty)",
+        "current_name": "Aphrodite'S Smile"
+    },
+    {
+        "id": "plwb:18078",
+        "original_name": "Ciasteczka różane (Polish rose petal shortbread cookies)",
+        "current_name": "Ciasteczka Różane"
+    },
+    {
+        "id": "plwb:18081",
+        "original_name": "Kolorowe ciasteczka (colourful candy butter cookies)",
+        "current_name": "Kolorowe Ciasteczka"
+    },
+    {
+        "id": "plwb:18423",
+        "original_name": "Galaretka mleczno-migdałowa (almond blancmange jelly)",
+        "current_name": "Galaretka Mleczno-Migdałowa"
+    },
+    {
+        "id": "plwb:18494",
+        "original_name": "Rolada serowa (cheese roulade)",
+        "current_name": "Rolada Serowa"
+    },
+    {
+        "id": "plwb:18558",
+        "original_name": "Ice cream cheesecake (Sernik lodowy)",
+        "current_name": "Ice Cream Cheesecake"
+    },
+    {
+        "id": "plwb:18570",
+        "original_name": "Poznański budyń orzechowy (Poznań baked walnut pudding)",
+        "current_name": "Poznański Budyń Orzechowy"
+    },
+    {
+        "id": "plwb:18665",
+        "original_name": "Rydze panierowane (breaded saffron milk caps)",
+        "current_name": "Rydze Panierowane"
+    },
+    {
+        "id": "plwb:18669",
+        "original_name": "Zraziki z rusztu (grilled minced meat and kiełbasa rolls)",
+        "current_name": "Zraziki Z Rusztu"
+    },
+    {
+        "id": "plwb:18676",
+        "original_name": "Frozen mocha cheesecake (Sernik kawowy)",
+        "current_name": "Frozen Mocha Cheesecake"
+    },
+    {
+        "id": "plwb:18678",
+        "original_name": "Likier z czarnych jagód (wild bilberry liqueur)",
+        "current_name": "Likier Z Czarnych Jagód"
+    },
+    {
+        "id": "plwb:18681",
+        "original_name": "Koktajl karambolowy (starfruit cocktail)",
+        "current_name": "Koktajl Karambolowy"
+    },
+    {
+        "id": "plwb:18726",
+        "original_name": "Zander on braised leeks (Sandacz na duszonych porach)",
+        "current_name": "Zander On Braised Leeks"
+    },
+    {
+        "id": "plwb:18778",
+        "original_name": "Peppery beef goulash (Wołowy gulasz z pieprzem)",
+        "current_name": "Peppery Beef Goulash"
+    },
+    {
+        "id": "plwb:18789",
+        "original_name": "Golden balls (Złote kule)",
+        "current_name": "Golden Balls"
+    },
+    {
+        "id": "plwb:18826",
+        "original_name": "Salmon spread on toast (Tosty z łososiem)",
+        "current_name": "Salmon Spread On Toast"
+    },
+    {
+        "id": "plwb:19113",
+        "original_name": "Two-bean casserole (Zapiekanka z fasoli)",
+        "current_name": "Two-Bean Casserole"
+    },
+    {
+        "id": "plwb:19208",
+        "original_name": "Breaded chicken cutlets (Pierś z kurczaka panierowana)",
+        "current_name": "Breaded Chicken Cutlets"
+    },
+    {
+        "id": "plwb:19256",
+        "original_name": "Likier z czarnego bzu (elderberry liqueur)",
+        "current_name": "Likier Z Czarnego Bzu"
+    },
+    {
+        "id": "plwb:19265",
+        "original_name": "Naleśniki z kwiatem akacji (acacia blossom crepes)",
+        "current_name": "Naleśniki Z Kwiatem Akacji"
+    },
+    {
+        "id": "plwb:19269",
+        "original_name": "Cielęcina litewska (Lithuanian-style roast veal)",
+        "current_name": "Cielęcina Litewska"
+    },
+    {
+        "id": "plwb:19325",
+        "original_name": "Dorsz po lwowsku (Lviv-style cod meatballs)",
+        "current_name": "Dorsz Po Lwowsku"
+    },
+    {
+        "id": "plwb:19357",
+        "original_name": "Anyżki (Polish anise sponge cookies)",
+        "current_name": "Anyżki"
+    },
+    {
+        "id": "plwb:19422",
+        "original_name": "Kompot jabłkowy (apple compote drink)",
+        "current_name": "Kompot Jabłkowy"
+    },
+    {
+        "id": "plwb:19524",
+        "original_name": "Sudovian breaded pork roulades (Zawijasy z Sudowy)",
+        "current_name": "Sudovian Breaded Pork Roulades"
+    },
+    {
+        "id": "plwb:19566",
+        "original_name": "Brownies (double chocolate brownies)",
+        "current_name": "Brownies"
+    },
+    {
+        "id": "plwb:19648",
+        "original_name": "Chinese toffee apples (Basi pingguo)",
+        "current_name": "Chinese Toffee Apples"
+    },
+    {
+        "id": "plwb:19649",
+        "original_name": "Kiszone ogórki (brined sour pickles)",
+        "current_name": "Kiszone Ogórki"
+    },
+    {
+        "id": "plwb:19695",
+        "original_name": "Chocolate soufflé (Suflet czekoladowy)",
+        "current_name": "Chocolate Soufflé"
+    },
+    {
+        "id": "plwb:20260",
+        "original_name": "Sałatka nicejska (Niçoise salad)",
+        "current_name": "Sałatka Nicejska"
+    },
+    {
+        "id": "plwb:20374",
+        "original_name": "Walnut glaze (Polewa orzechowa)",
+        "current_name": "Walnut Glaze"
+    },
+    {
+        "id": "plwb:20568",
+        "original_name": "Torrijas (Spanish Easter French toast)",
+        "current_name": "Torrijas"
+    },
+    {
+        "id": "plwb:20805",
+        "original_name": "Koulourakia (Greek butter cookies)",
+        "current_name": "Koulourakia"
+    },
+    {
+        "id": "plwb:20820",
+        "original_name": "Krupnik (barley soup)",
+        "current_name": "Krupnik"
+    },
+    {
+        "id": "plwb:20828",
+        "original_name": "Zupa julienne (Potage julienne)",
+        "current_name": "Zupa Julienne"
+    },
+    {
+        "id": "plwb:20881",
+        "original_name": "Fasolka po bretońsku (Breton-style beans with kiełbasa and bacon)",
+        "current_name": "Fasolka Po Bretońsku"
+    },
+    {
+        "id": "plwb:21322",
+        "original_name": "Chocolate Lava Cakes (Babeczki czekoladowe)",
+        "current_name": "Chocolate Lava Cakes"
+    },
+    {
+        "id": "plwb:21323",
+        "original_name": "Lin po góralsku (Highlander-style tench)",
+        "current_name": "Lin Po Góralsku"
+    },
+    {
+        "id": "plwb:21695",
+        "original_name": "Kawa po turecku (Turkish coffee with spices)",
+        "current_name": "Kawa Po Turecku"
+    },
+    {
+        "id": "plwb:21700",
+        "original_name": "Zupa z jabłek lub gruszek (Apple or pear soup)",
+        "current_name": "Zupa Z Jabłek Lub Gruszek"
+    },
+    {
+        "id": "plwb:21733",
+        "original_name": "Potrawka z kaczek z kapustą (duck fricassee with cabbage)",
+        "current_name": "Potrawka Z Kaczek Z Kapustą"
+    },
+    {
+        "id": "plwb:21737",
+        "original_name": "Paszteciki z grzybami (baked mushroom pastries)",
+        "current_name": "Paszteciki Z Grzybami"
+    },
+    {
+        "id": "plwb:21738",
+        "original_name": "Ciasto na pierogi (pierogi dough)",
+        "current_name": "Ciasto Na Pierogi"
+    },
+    {
+        "id": "plwb:21740",
+        "original_name": "Paszteciki z rybą (puff pastry fish pasties)",
+        "current_name": "Paszteciki Z Rybą"
+    },
+    {
+        "id": "plwb:21747",
+        "original_name": "Paszteciki z mięsem (beef-filled sour cream pastries)",
+        "current_name": "Paszteciki Z Mięsem"
+    },
+    {
+        "id": "plwb:21749",
+        "original_name": "Kulebiak z mięsem (Meat coulibiac)",
+        "current_name": "Kulebiak Z Mięsem"
+    },
+    {
+        "id": "plwb:21750",
+        "original_name": "Kulebiak z rybą (Fish coulibiac)",
+        "current_name": "Kulebiak Z Rybą"
+    },
+    {
+        "id": "plwb:21756",
+        "original_name": "Nigiri sushi (tuna nigiri sushi)",
+        "current_name": "Nigiri Sushi"
+    },
+    {
+        "id": "plwb:21795",
+        "original_name": "Buckwheat Blini (Russian bliny gryczane)",
+        "current_name": "Buckwheat Blini"
+    },
+    {
+        "id": "plwb:21798",
+        "original_name": "Wheat Blini (Russian bliny pszenne)",
+        "current_name": "Wheat Blini"
+    },
+    {
+        "id": "plwb:21802",
+        "original_name": "Oładki (oladyi / thick yeast pancakes)",
+        "current_name": "Oładki"
+    },
+    {
+        "id": "plwb:21803",
+        "original_name": "Parówki w cieście (battered fried frankfurters)",
+        "current_name": "Parówki W Cieście"
+    },
+    {
+        "id": "plwb:21811",
+        "original_name": "Buckwheat and Wheat Blini (Bliny pszenno-gryczane)",
+        "current_name": "Buckwheat and Wheat Blini"
+    },
+    {
+        "id": "plwb:22024",
+        "original_name": "Naleśniki (basic Polish crepes)",
+        "current_name": "Naleśniki"
+    },
+    {
+        "id": "plwb:22495",
+        "original_name": "Chleb wiejski (Greater Poland country whey rye bread)",
+        "current_name": "Chleb Wiejski"
+    },
+    {
+        "id": "plwb:22497",
+        "original_name": "Chleb z dyni (Greater Poland sourdough pumpkin rye bread)",
+        "current_name": "Chleb Z Dyni"
+    },
+    {
+        "id": "plwb:22498",
+        "original_name": "Chlebki twarożkowe (small farmer's cheese loaves)",
+        "current_name": "Chlebki Twarożkowe"
+    },
+    {
+        "id": "plwb:22506",
+        "original_name": "Chleb turecki (sweet honey bread, also called żulik)",
+        "current_name": "Chleb Turecki"
+    },
+    {
+        "id": "plwb:22551",
+        "original_name": "Chleb razowy z ziarnami (seeded wholemeal sourdough bread)",
+        "current_name": "Chleb Razowy Z Ziarnami"
+    },
+    {
+        "id": "plwb:23610",
+        "original_name": "Sernik z rosą (dewdrop cheesecake)",
+        "current_name": "Sernik Z Rosą"
+    },
+    {
+        "id": "plwb:2462",
+        "original_name": "Tzatziki sauce (Sos tzatziki)",
+        "current_name": "Tzatziki Sauce"
+    },
+    {
+        "id": "plwb:24918",
+        "original_name": "Kwaśnica Żywiecka (Żywiec-style sauerkraut soup)",
+        "current_name": "Kwaśnica Żywiecka"
+    },
+    {
+        "id": "plwb:25341",
+        "original_name": "Orgeat almond syrup drink (Syrop orszadowy)",
+        "current_name": "Orgeat Almond Syrup Drink"
+    },
+    {
+        "id": "plwb:25762",
+        "original_name": "Kompot z suszonych owoców (dried fruit compote drink)",
+        "current_name": "Kompot Z Suszonych Owoców"
+    },
+    {
+        "id": "plwb:25810",
+        "original_name": "Sałatka rosyjska (Olivier salad)",
+        "current_name": "Sałatka Rosyjska"
+    },
+    {
+        "id": "plwb:25813",
+        "original_name": "Béchamel sauce (Sos beszamelowy)",
+        "current_name": "Béchamel Sauce"
+    },
+    {
+        "id": "plwb:2594",
+        "original_name": "Ciulim (Lelów potato and meat bake)",
+        "current_name": "Ciulim"
+    },
+    {
+        "id": "plwb:26934",
+        "original_name": "Pierożki pieczone z borowikiem (baked porcini pastries)",
+        "current_name": "Pierożki Pieczone Z Borowikiem"
+    },
+    {
+        "id": "plwb:27934",
+        "original_name": "Owsianka z musem jabłkowym (rolled oat porridge with apple puree)",
+        "current_name": "Owsianka Z Musem Jabłkowym"
+    },
+    {
+        "id": "plwb:28294",
+        "original_name": "Strawberry crumble traybake (Truskawkowe ciasto z kruszonką)",
+        "current_name": "Strawberry Crumble Traybake"
+    },
+    {
+        "id": "plwb:28634",
+        "original_name": "Köttbullar (Swedish meatballs)",
+        "current_name": "Köttbullar"
+    },
+    {
+        "id": "plwb:30753",
+        "original_name": "Nalewka ajerkoniak pyszny (butter-enriched advocaat liqueur)",
+        "current_name": "Nalewka Ajerkoniak Pyszny"
+    },
+    {
+        "id": "plwb:30758",
+        "original_name": "Nalewka Orszada (almond horchata / orgeat drink)",
+        "current_name": "Nalewka Orszada"
+    },
+    {
+        "id": "plwb:30864",
+        "original_name": "Pańska skórka (Warsaw two-tone honey-raspberry nougat candy)",
+        "current_name": "Pańska Skórka"
+    },
+    {
+        "id": "plwb:31418",
+        "original_name": "Pralinki lipowe (linden truffles)",
+        "current_name": "Pralinki Lipowe"
+    },
+    {
+        "id": "plwb:31729",
+        "original_name": "Polenta (Italian cornmeal porridge)",
+        "current_name": "Polenta"
+    },
+    {
+        "id": "plwb:31851",
+        "original_name": "Chleb kukurydziany Ciotki Karoliny (Aunt Caroline's cornbread)",
+        "current_name": "Chleb Kukurydziany Ciotki Karoliny"
+    },
+    {
+        "id": "plwb:31859",
+        "original_name": "Kawa luizjańska (Louisiana egg coffee)",
+        "current_name": "Kawa Luizjańska"
+    },
+    {
+        "id": "plwb:31862",
+        "original_name": "Kleik kukurydziany (cornmeal mush)",
+        "current_name": "Kleik Kukurydziany"
+    },
+    {
+        "id": "plwb:31883",
+        "original_name": "Fluffy cotton blossom (popovers)",
+        "current_name": "Fluffy Cotton Blossom"
+    },
+    {
+        "id": "plwb:31888",
+        "original_name": "Przekładaniec (chocolate chip muffins)",
+        "current_name": "Przekładaniec"
+    },
+    {
+        "id": "plwb:31889",
+        "original_name": "Chleb na soli (salt-rising bread)",
+        "current_name": "Chleb Na Soli"
+    },
+    {
+        "id": "plwb:31936",
+        "original_name": "Sałatka Waldorf (Waldorf salad)",
+        "current_name": "Sałatka Waldorf"
+    },
+    {
+        "id": "plwb:31939",
+        "original_name": "Evening raisins (baked lemon-glazed raisins)",
+        "current_name": "Evening Raisins"
+    },
+    {
+        "id": "plwb:32250",
+        "original_name": "Ciasteczka maślane (Polish vanilla butter cookies)",
+        "current_name": "Ciasteczka Maślane"
+    },
+    {
+        "id": "plwb:4953",
+        "original_name": "Tartar sauce (Sos tatarski)",
+        "current_name": "Tartar Sauce"
+    },
+    {
+        "id": "plwb:55038",
+        "original_name": "Lody śmietankowe (traditional cream ice cream)",
+        "current_name": "Lody Śmietankowe"
+    },
+    {
+        "id": "plwb:5555",
+        "original_name": "Szarlotka (Polish apple pie)",
+        "current_name": "Szarlotka"
+    },
+    {
+        "id": "plwb:56103",
+        "original_name": "Corfiot veal sofrito (Sofrito Kerkyraiko)",
+        "current_name": "Corfiot Veal Sofrito"
+    },
+    {
+        "id": "plwb:56109",
+        "original_name": "Keftedes (Greek meatballs)",
+        "current_name": "Keftedes"
+    },
+    {
+        "id": "plwb:56110",
+        "original_name": "Sałatka szopska (Shopska salad)",
+        "current_name": "Sałatka Szopska"
+    },
+    {
+        "id": "plwb:56118",
+        "original_name": "Kruszonka (Streusel crumb topping)",
+        "current_name": "Kruszonka"
+    },
+    {
+        "id": "plwb:56135",
+        "original_name": "Turkish spiced minced lamb kebabs (Kofte)",
+        "current_name": "Turkish Spiced Minced Lamb Kebabs"
+    },
+    {
+        "id": "plwb:56150",
+        "original_name": "Paluszki dam (daktyla kyrion / Cypriot almond pastry fingers in syrup)",
+        "current_name": "Paluszki Dam"
+    },
+    {
+        "id": "plwb:56151",
+        "original_name": "Zupa kurban (Bulgarian lamb kurban chorba)",
+        "current_name": "Zupa Kurban"
+    },
+    {
+        "id": "plwb:56160",
+        "original_name": "Cypriot pumpkin pastries (Kolokotes / Placuszki z dynią)",
+        "current_name": "Cypriot Pumpkin Pastries"
+    },
+    {
+        "id": "plwb:56165",
+        "original_name": "Sałatka tapuli (Tabbouleh salad)",
+        "current_name": "Sałatka Tapuli"
+    },
+    {
+        "id": "plwb:56182",
+        "original_name": "Carpaccio (beef carpaccio)",
+        "current_name": "Carpaccio"
+    },
+    {
+        "id": "plwb:56194",
+        "original_name": "Ciasteczka sanvigilini (San Vigilini cookies)",
+        "current_name": "Ciasteczka Sanvigilini"
+    },
+    {
+        "id": "plwb:56199",
+        "original_name": "Ciasteczka novaroni (Novaroni sponge fingers)",
+        "current_name": "Ciasteczka Novaroni"
+    },
+    {
+        "id": "plwb:56203",
+        "original_name": "Spanakopita (Szpinak w cieście)",
+        "current_name": "Spanakopita"
+    },
+    {
+        "id": "plwb:56206",
+        "original_name": "Kapuśniak portugalski (Portuguese savoy cabbage soup).",
+        "current_name": "Kapuśniak Portugalski"
+    },
+    {
+        "id": "plwb:56375",
+        "original_name": "Fondue savoyarde (cheese fondue)",
+        "current_name": "Fondue Savoyarde"
+    },
+    {
+        "id": "plwb:57972",
+        "original_name": "Zupa z dyni (Simple pumpkin purée soup)",
+        "current_name": "Zupa Z Dyni"
+    },
+    {
+        "id": "plwb:61117",
+        "original_name": "Caldeirada de peixe (Portuguese fisherman's seafood stew)",
+        "current_name": "Caldeirada De Peixe"
+    },
+    {
+        "id": "plwb:61669",
+        "original_name": "Zupa rumfordzka (Rumford's soup)",
+        "current_name": "Zupa Rumfordzka"
+    },
+    {
+        "id": "plwb:61739",
+        "original_name": "Suaasat (Greenlandic game soup)",
+        "current_name": "Suaasat"
+    },
+    {
+        "id": "plwb:61744",
+        "original_name": "Nyponsoppa (Swedish rosehip soup)",
+        "current_name": "Nyponsoppa"
+    },
+    {
+        "id": "plwb:61768",
+        "original_name": "Zarzuela de mariscos (Catalan seafood stew)",
+        "current_name": "Zarzuela De Mariscos"
+    },
+    {
+        "id": "plwb:62034",
+        "original_name": "Syrian Pistachio Baklava (Baklawa syryjska)",
+        "current_name": "Syrian Pistachio Baklava"
+    },
+    {
+        "id": "plwb:62038",
+        "original_name": "Palce wezyra (vezir parmağı / Turkish choux pastry fingers in syrup)",
+        "current_name": "Palce Wezyra"
+    },
+    {
+        "id": "plwb:62044",
+        "original_name": "Ciasto kruche (shortcrust pastry with streusel)",
+        "current_name": "Ciasto Kruche"
+    },
+    {
+        "id": "plwb:6256",
+        "original_name": "Poznań-style potato and dried mushroom soup (Zupa ziemniaczana z grzybami po poznańsku)",
+        "current_name": "Poznań-Style Potato and Dried Mushroom Soup"
+    },
+    {
+        "id": "plwb:62560",
+        "original_name": "Tortelli della Vigilia (Italian Christmas Eve ricotta dumplings)",
+        "current_name": "Tortelli Della Vigilia"
+    },
+    {
+        "id": "plwb:62614",
+        "original_name": "Chopped liver (Wątróbka po żydowsku z drobiu)",
+        "current_name": "Chopped Liver"
+    },
+    {
+        "id": "plwb:6266",
+        "original_name": "Barszcz ukraiński (Ukrainian-style hearty borscht)",
+        "current_name": "Barszcz Ukraiński"
+    },
+    {
+        "id": "plwb:62661",
+        "original_name": "Italian New Year's lentils (Lenticchie di Capodanno)",
+        "current_name": "Italian New Year'S Lentils"
+    },
+    {
+        "id": "plwb:6270",
+        "original_name": "Pierogi z owocami (fruit pierogi)",
+        "current_name": "Pierogi Z Owocami"
+    },
+    {
+        "id": "plwb:6384",
+        "original_name": "Vinaigrette dressing (Sos winegret)",
+        "current_name": "Vinaigrette Dressing"
+    },
+    {
+        "id": "plwb:6574",
+        "original_name": "Kaczka po pekińsku (Peking duck)",
+        "current_name": "Kaczka Po Pekińsku"
+    },
+    {
+        "id": "plwb:6845",
+        "original_name": "Botwinka z patelni (pan-fried young beet greens)",
+        "current_name": "Botwinka Z Patelni"
+    },
+    {
+        "id": "plwb:7762",
+        "original_name": "Spring sauce (Sos wiosenny)",
+        "current_name": "Spring Sauce"
+    },
+    {
+        "id": "plwb:7773",
+        "original_name": "Fresh yellow knight mushroom sauce (Sos ze świeżych zielonek)",
+        "current_name": "Fresh Yellow Knight Mushroom Sauce"
+    },
+    {
+        "id": "plwb:7877",
+        "original_name": "Sos chrzanowy wykwintny (gourmet horseradish sauce)",
+        "current_name": "Sos Chrzanowy Wykwintny"
+    },
+    {
+        "id": "plwb:7884",
+        "original_name": "Sos tatarski delikatny (mild tartar sauce)",
+        "current_name": "Sos Tatarski Delikatny"
+    },
+    {
+        "id": "plwb:7888",
+        "original_name": "Sałatka wielkanocna (Easter salad)",
+        "current_name": "Sałatka Wielkanocna"
+    },
+    {
+        "id": "plwb:7892",
+        "original_name": "Kutia (Christmas wheat pudding)",
+        "current_name": "Kutia"
+    },
+    {
+        "id": "plwb:8979",
+        "original_name": "Zupa minestrone (Minestrone)",
+        "current_name": "Zupa Minestrone"
+    },
+    {
+        "id": "plws:1080967",
+        "original_name": "Strucle parzone (scalded sweet yeast loaves)",
+        "current_name": "Strucle Parzone"
+    },
+    {
+        "id": "plws:1080970",
+        "original_name": "Baby zwyczajne (Everyday yeast babkas)",
+        "current_name": "Baby Zwyczajne"
+    },
+    {
+        "id": "plws:1080971",
+        "original_name": "Baby parzone (Scalded-flour Easter yeast babkas)",
+        "current_name": "Baby Parzone"
+    },
+    {
+        "id": "plws:1080973",
+        "original_name": "Babki bez ambarasu (Easy thirty-yolk yeast babkas)",
+        "current_name": "Babki Bez Ambarasu"
+    },
+    {
+        "id": "plws:1080984",
+        "original_name": "Sour Cherry Yeast Flatbread Cake (Placki z wiśniami)",
+        "current_name": "Sour Cherry Yeast Flatbread Cake"
+    },
+    {
+        "id": "plws:1080997",
+        "original_name": "Grated Orange Mazurek (Mazurek z tartemi pomarańczami)",
+        "current_name": "Grated Orange Mazurek"
+    },
+    {
+        "id": "plws:1081003",
+        "original_name": "Crustless Raisin Mazurek (Mazurek rodzynkowy bez ciasta)",
+        "current_name": "Crustless Raisin Mazurek"
+    },
+    {
+        "id": "plws:1081005",
+        "original_name": "Mazurek daktylowy (Date Mazurek, a Polish Easter Flat Cake)",
+        "current_name": "Mazurek Daktylowy"
+    },
+    {
+        "id": "plws:1081017",
+        "original_name": "Mazurek Layered with Preserves (Mazurek przekładany konfiturami)",
+        "current_name": "Mazurek Layered with Preserves"
+    },
+    {
+        "id": "plws:1081020",
+        "original_name": "Hard-Boiled Egg Mazurek (Mazurek z twardych jaj)",
+        "current_name": "Hard-Boiled Egg Mazurek"
+    },
+    {
+        "id": "plws:1081027",
+        "original_name": "Dry Walnut Mazurek (Mazurek orzechowy suchy)",
+        "current_name": "Dry Walnut Mazurek"
+    },
+    {
+        "id": "plws:1081028",
+        "original_name": "Christmas Eve Makagigi-Style Honey Mazurek (Mazurek miodowy na podobieństwo makagigi)",
+        "current_name": "Christmas Eve Makagigi-Style Honey Mazurek"
+    },
+    {
+        "id": "plws:1081032",
+        "original_name": "Baumkuchen (Sękacz spit cake)",
+        "current_name": "Baumkuchen"
+    },
+    {
+        "id": "plws:1081062",
+        "original_name": "Rogale drożdżowe (yeast crescents)",
+        "current_name": "Rogale Drożdżowe"
+    },
+    {
+        "id": "plws:1081063",
+        "original_name": "Briosze (Brioche buns)",
+        "current_name": "Briosze"
+    },
+    {
+        "id": "plws:1081067",
+        "original_name": "Lenten Boiled Obwarzanki Rings (Obarzaneczki postne)",
+        "current_name": "Lenten Boiled Obwarzanki Rings"
+    },
+    {
+        "id": "plws:1081069",
+        "original_name": "Sucharki papieskie (papal rusks)",
+        "current_name": "Sucharki Papieskie"
+    },
+    {
+        "id": "plws:1081071",
+        "original_name": "Andruty (Rolled wafer cookies)",
+        "current_name": "Andruty"
+    },
+    {
+        "id": "plws:1081075",
+        "original_name": "Salted Caraway Breadsticks (Paluszki słone)",
+        "current_name": "Salted Caraway Breadsticks"
+    },
+    {
+        "id": "plws:1081088",
+        "original_name": "Pączki (scalded Polish doughnuts)",
+        "current_name": "Pączki"
+    },
+    {
+        "id": "plws:1081090",
+        "original_name": "Toruński piernik niezawodny (reliable Toruń gingerbread)",
+        "current_name": "Toruński Piernik Niezawodny"
+    },
+    {
+        "id": "plws:38738",
+        "original_name": "Brown caper sauce (sos kaparowy rumiany)",
+        "current_name": "Brown Caper Sauce"
+    },
+    {
+        "id": "plws:38739",
+        "original_name": "Brown gherkin sauce (sos korniszonowy rumiany)",
+        "current_name": "Brown Gherkin Sauce"
+    },
+    {
+        "id": "plws:38745",
+        "original_name": "Sos szczypiorkowy (chive sauce)",
+        "current_name": "Sos Szczypiorkowy"
+    },
+    {
+        "id": "plws:38753",
+        "original_name": "Sos śmietankowy (vanilla cream sauce)",
+        "current_name": "Sos Śmietankowy"
+    },
+    {
+        "id": "plws:38756",
+        "original_name": "Mustard sauce for fish and kiełbasa (Polish sausage)",
+        "current_name": "Mustard Sauce for Fish and Kiełbasa"
+    },
+    {
+        "id": "plws:38760",
+        "original_name": "Masło serdelowe (anchovy butter)",
+        "current_name": "Masło Serdelowe"
+    },
+    {
+        "id": "plws:39036",
+        "original_name": "Lenten almond milk blancmange (Galareta migdałowa postna)",
+        "current_name": "Lenten Almond Milk Blancmange"
+    },
+    {
+        "id": "plws:39059",
+        "original_name": "Krem z brzoskwiń (Peach whip jelly mousse)",
+        "current_name": "Krem Z Brzoskwiń"
+    },
+    {
+        "id": "plws:39070",
+        "original_name": "Almond cream blancmange (Blanc-manger)",
+        "current_name": "Almond Cream Blancmange"
+    },
+    {
+        "id": "plws:39076",
+        "original_name": "Chestnut Purée with Whipped Cream (Kasztany z bitą śmietaną)",
+        "current_name": "Chestnut Purée with Whipped Cream"
+    },
+    {
+        "id": "plws:39079",
+        "original_name": "Zupa grochowa (Grochówka split pea soup)",
+        "current_name": "Zupa Grochowa"
+    },
+    {
+        "id": "plws:39428",
+        "original_name": "Zupa nic na mleku (Floating island milk soup Zupa nic)",
+        "current_name": "Zupa Nic Na Mleku"
+    },
+    {
+        "id": "plws:39485",
+        "original_name": "Pulpety ze szczupaka (pike quenelles)",
+        "current_name": "Pulpety Ze Szczupaka"
+    },
+    {
+        "id": "plws:39659",
+        "original_name": "Pieczeń cielęca (roast veal)",
+        "current_name": "Pieczeń Cielęca"
+    },
+    {
+        "id": "plws:39665",
+        "original_name": "Legumina z kwaśnej śmietany (Sour cream soufflé pudding)",
+        "current_name": "Legumina Z Kwaśnej Śmietany"
+    },
+    {
+        "id": "plws:39667",
+        "original_name": "Pierożki z gotowanym mięsem (boiled beef pierogi)",
+        "current_name": "Pierożki Z Gotowanym Mięsem"
+    },
+    {
+        "id": "plws:39668",
+        "original_name": "Nóżki cielęce osmażone w cieście (batter-fried calf's feet)",
+        "current_name": "Nóżki Cielęce Osmażone W Cieście"
+    },
+    {
+        "id": "plws:39704",
+        "original_name": "Pan-seared beefsteak in butter (Befsztyk wołowy)",
+        "current_name": "Pan-Seared Beefsteak in Butter"
+    },
+    {
+        "id": "plws:40158",
+        "original_name": "Breaded Calf's Brain Cutlets (Kotlety z mózgu cielęcego)",
+        "current_name": "Breaded Calf'S Brain Cutlets"
+    },
+    {
+        "id": "plws:40193",
+        "original_name": "Racuszki drożdżowe (small yeast pancakes)",
+        "current_name": "Racuszki Drożdżowe"
+    },
+    {
+        "id": "plws:40199",
+        "original_name": "Ptysie parzone czyli pączki zaparzane (fried choux pastry doughnuts)",
+        "current_name": "Ptysie Parzone Czyli Pączki Zaparzane"
+    },
+    {
+        "id": "plws:40798",
+        "original_name": "Potrawka z pieczeni baraniej z agrestem (mutton fricassee with gooseberries)",
+        "current_name": "Potrawka Z Pieczeni Baraniej Z Agrestem"
+    },
+    {
+        "id": "plws:42438",
+        "original_name": "Pasztet w pyzie (pull-apart meat-filled yeast buns)",
+        "current_name": "Pasztet W Pyzie"
+    },
+    {
+        "id": "plws:42443",
+        "original_name": "Oszczędny i łatwy pasztet (economical and easy pâté)",
+        "current_name": "Oszczędny I Łatwy Pasztet"
+    },
+    {
+        "id": "plws:42454",
+        "original_name": "Paszteciki w kruchym cieście (shortcrust pastry tartlets)",
+        "current_name": "Paszteciki W Kruchym Cieście"
+    },
+    {
+        "id": "plws:42459",
+        "original_name": "Paszteciki z raków (crayfish-filled pastry cases)",
+        "current_name": "Paszteciki Z Raków"
+    },
+    {
+        "id": "plws:42466",
+        "original_name": "Cold Game Terrine (Pain de Gibier)",
+        "current_name": "Cold Game Terrine"
+    },
+    {
+        "id": "plws:42469",
+        "original_name": "Poached Sour Cherry Compote (Kompot z wiśni)",
+        "current_name": "Poached Sour Cherry Compote"
+    },
+    {
+        "id": "plws:42473",
+        "original_name": "Stewed Prune Compote (Kompot z suszonych śliwek)",
+        "current_name": "Stewed Prune Compote"
+    },
+    {
+        "id": "plws:42476",
+        "original_name": "Stewed Gooseberry Compote (Kompot z agrestu)",
+        "current_name": "Stewed Gooseberry Compote"
+    },
+    {
+        "id": "plws:42479",
+        "original_name": "Paszteciki z mózgu w naleśnikach (breaded crêpe rolls with calf's brain filling)",
+        "current_name": "Paszteciki Z Mózgu W Naleśnikach"
+    },
+    {
+        "id": "plws:42487",
+        "original_name": "Poached Apple Compote (Kompot z jabłek)",
+        "current_name": "Poached Apple Compote"
+    },
+    {
+        "id": "plws:42506",
+        "original_name": "Pasztet na zimno z gęsi (cold goose pâté)",
+        "current_name": "Pasztet Na Zimno Z Gęsi"
+    },
+    {
+        "id": "plws:44919",
+        "original_name": "Pierogi z grzybami (dried mushroom pierogi)",
+        "current_name": "Pierogi Z Grzybami"
+    },
+    {
+        "id": "plws:44944",
+        "original_name": "Saffron risotto Milanese-style (risotto alla milanese)",
+        "current_name": "Saffron Risotto Milanese-Style"
+    },
+    {
+        "id": "plws:44947",
+        "original_name": "Zrazy rybne ze szczupaka (Stuffed pike rolls)",
+        "current_name": "Zrazy Rybne Ze Szczupaka"
+    },
+    {
+        "id": "plws:44997",
+        "original_name": "Fluffy boiled buckwheat groats (Kasza gryczana na sypko)",
+        "current_name": "Fluffy Boiled Buckwheat Groats"
+    },
+    {
+        "id": "plws:44999",
+        "original_name": "Roast stuffed turkey (Indyk pieczony nadziewany)",
+        "current_name": "Roast Stuffed Turkey"
+    },
+    {
+        "id": "plws:45000",
+        "original_name": "Prażucha (toasted flour porridge with fatback cracklings)",
+        "current_name": "Prażucha"
+    },
+    {
+        "id": "plws:450839",
+        "original_name": "Baba łatwa a smaczna (easy yeast babka)",
+        "current_name": "Baba Łatwa a Smaczna"
+    },
+    {
+        "id": "plws:450848",
+        "original_name": "Baba szafranowa (saffron yeast babka)",
+        "current_name": "Baba Szafranowa"
+    },
+    {
+        "id": "plws:450849",
+        "original_name": "Baba parzona (scalded yeast babka)",
+        "current_name": "Baba Parzona"
+    },
+    {
+        "id": "plws:450851",
+        "original_name": "Baba rodzynkowa (raisin yeast babka)",
+        "current_name": "Baba Rodzynkowa"
+    },
+    {
+        "id": "plws:450852",
+        "original_name": "Baba tarta (large yeast babka)",
+        "current_name": "Baba Tarta"
+    },
+    {
+        "id": "plws:450854",
+        "original_name": "Baba migdałowa drożdżowa (almond yeast babka)",
+        "current_name": "Baba Migdałowa Drożdżowa"
+    },
+    {
+        "id": "plws:450856",
+        "original_name": "Baba petynetowa (light yeast babka beaten over hot water)",
+        "current_name": "Baba Petynetowa"
+    },
+    {
+        "id": "plws:450861",
+        "original_name": "Baba cytrynowa (lemon sponge cake)",
+        "current_name": "Baba Cytrynowa"
+    },
+    {
+        "id": "plws:450884",
+        "original_name": "Podłużny tort czekoladowy łatwy do krojenia (oblong chocolate almond loaf torte)",
+        "current_name": "Podłużny Tort Czekoladowy Łatwy Do Krojenia"
+    },
+    {
+        "id": "plws:450889",
+        "original_name": "Tort aleksandryjski (Alexandrian shortcrust layer torte)",
+        "current_name": "Tort Aleksandryjski"
+    },
+    {
+        "id": "plws:450891",
+        "original_name": "Torcik z orzechów laskowych na opłatku (hazelnut wafer torte)",
+        "current_name": "Torcik Z Orzechów Laskowych Na Opłatku"
+    },
+    {
+        "id": "plws:450892",
+        "original_name": "Tort hiszpański bezowy z bitą śmietaną (Spanish tiered meringue and whipped cream torte)",
+        "current_name": "Tort Hiszpański Bezowy Z Bitą Śmietaną"
+    },
+    {
+        "id": "plws:451107",
+        "original_name": "Tort kawowy „Mocca” (Mocha coffee buttercream sponge torte)",
+        "current_name": "Tort Kawowy „Mocca”"
+    },
+    {
+        "id": "plws:451111",
+        "original_name": "Tort makaronikowy z kratką migdałową i konfiturami (almond macaroon lattice torte)",
+        "current_name": "Tort Makaronikowy Z Kratką Migdałową I Konfiturami"
+    },
+    {
+        "id": "plws:451115",
+        "original_name": "Mazurek oszczędny (Economical egg-yolk and raisin Easter mazurek)",
+        "current_name": "Mazurek Oszczędny"
+    },
+    {
+        "id": "plws:451117",
+        "original_name": "Mazurek migdałowy na białkach (Almond meringue Easter mazurek on wafer)",
+        "current_name": "Mazurek Migdałowy Na Białkach"
+    },
+    {
+        "id": "plws:451121",
+        "original_name": "Mazurek cytrynowy (Whole-lemon Easter mazurek cake)",
+        "current_name": "Mazurek Cytrynowy"
+    },
+    {
+        "id": "plws:451123",
+        "original_name": "Mazurek królewski (Royal almond butter Easter mazurek)",
+        "current_name": "Mazurek Królewski"
+    },
+    {
+        "id": "plws:451124",
+        "original_name": "Mazurek czekoladowy pospolity (Everyday chocolate and breadcrumb Easter mazurek)",
+        "current_name": "Mazurek Czekoladowy Pospolity"
+    },
+    {
+        "id": "plws:451128",
+        "original_name": "Mazurek w zimnej wodzie podchodzący (Water-risen yeast Easter mazurek)",
+        "current_name": "Mazurek W Zimnej Wodzie Podchodzący"
+    },
+    {
+        "id": "plws:451129",
+        "original_name": "Mazurek makowy (Poppy-seed shortcrust Easter mazurek)",
+        "current_name": "Mazurek Makowy"
+    },
+    {
+        "id": "plws:451133",
+        "original_name": "Mazurek różany (Rose-petal jam layered shortcrust Easter mazurek)",
+        "current_name": "Mazurek Różany"
+    },
+    {
+        "id": "plws:451134",
+        "original_name": "Mazurek czekoladowy gotowany (Boiled chocolate and almond fudge mazurek)",
+        "current_name": "Mazurek Czekoladowy Gotowany"
+    },
+    {
+        "id": "plws:451136",
+        "original_name": "Mazurek orzechowy na miodzie (Honey, walnut and almond nougat Easter mazurek)",
+        "current_name": "Mazurek Orzechowy Na Miodzie"
+    },
+    {
+        "id": "plws:451163",
+        "original_name": "Mazurek prababek (Great-grandmothers' no-bake chocolate, almond and rye-crumb mazurek)",
+        "current_name": "Mazurek Prababek"
+    },
+    {
+        "id": "plws:451169",
+        "original_name": "Mazurek z gotowanych żółtek (Hard-boiled egg yolk shortbread Easter mazurek)",
+        "current_name": "Mazurek Z Gotowanych Żółtek"
+    },
+    {
+        "id": "plws:451170",
+        "original_name": "Mazurek migdałowy kruchy (Tender almond and hard-boiled egg yolk Easter mazurek)",
+        "current_name": "Mazurek Migdałowy Kruchy"
+    },
+    {
+        "id": "plws:451171",
+        "original_name": "Mazurek rodzynkowy kruchy (Shortcrust currant and almond Easter mazurek)",
+        "current_name": "Mazurek Rodzynkowy Kruchy"
+    },
+    {
+        "id": "plws:451176",
+        "original_name": "Lukier na białkach (Royal icing)",
+        "current_name": "Lukier Na Białkach"
+    },
+    {
+        "id": "plws:451183",
+        "original_name": "Masa kawowa „Mocca” (Mocha buttercream filling)",
+        "current_name": "Masa Kawowa „Mocca”"
+    },
+    {
+        "id": "plws:45177",
+        "original_name": "Butter-Glazed Chestnuts (Kasztany w maśle smażone)",
+        "current_name": "Butter-Glazed Chestnuts"
+    },
+    {
+        "id": "plws:45189",
+        "original_name": "Braised savoy cabbage (Kapusta włoska duszona)",
+        "current_name": "Braised Savoy Cabbage"
+    },
+    {
+        "id": "plws:503331",
+        "original_name": "Soufflé omelette (Omelette soufflée)",
+        "current_name": "Soufflé Omelette"
+    },
+    {
+        "id": "plws:508380",
+        "original_name": "Jaja à la Tripe (eggs à la tripe)",
+        "current_name": "Jaja À La Tripe"
+    },
+    {
+        "id": "plws:508390",
+        "original_name": "Jaja w sosie majonezowym (eggs mayonnaise)",
+        "current_name": "Jaja W Sosie Majonezowym"
+    },
+    {
+        "id": "plws:544169",
+        "original_name": "Pears (Alternative Method)",
+        "current_name": "Pears"
+    },
+    {
+        "id": "plws:544766",
+        "original_name": "Konfitura z poziomek (Wild strawberry preserve)",
+        "current_name": "Konfitura Z Poziomek"
+    },
+    {
+        "id": "plws:544770",
+        "original_name": "Konfitura z białych poziomek ananasowych (White pineberry preserve)",
+        "current_name": "Konfitura Z Białych Poziomek Ananasowych"
+    },
+    {
+        "id": "plws:544777",
+        "original_name": "Gorzkie pomarańczki w syropie (Bitter oranges in syrup)",
+        "current_name": "Gorzkie Pomarańczki W Syropie"
+    },
+    {
+        "id": "plws:546605",
+        "original_name": "Kapuśniak leniwy (lazy fresh cabbage soup)",
+        "current_name": "Kapuśniak Leniwy"
+    },
+    {
+        "id": "plws:546626",
+        "original_name": "Dried fruit compote (suszenina wigilijna)",
+        "current_name": "Dried Fruit Compote"
+    },
+    {
+        "id": "plws:546631",
+        "original_name": "Pasztet z gołębi w naleśnikach (pigeon pie in crêpes)",
+        "current_name": "Pasztet Z Gołębi W Naleśnikach"
+    },
+    {
+        "id": "plws:546632",
+        "original_name": "Oszczędne sznycle cielęce (thrifty veal schnitzels)",
+        "current_name": "Oszczędne Sznycle Cielęce"
+    },
+    {
+        "id": "plws:546633",
+        "original_name": "Oszczędne kotlety schabowe (thrifty breaded pork cutlets)",
+        "current_name": "Oszczędne Kotlety Schabowe"
+    },
+    {
+        "id": "plws:546634",
+        "original_name": "Pounded beef steaks (bitki wołowe)",
+        "current_name": "Pounded Beef Steaks"
+    },
+    {
+        "id": "plws:546640",
+        "original_name": "Horsemeat pâté (pasztet z koniny)",
+        "current_name": "Horsemeat Pâté"
+    },
+    {
+        "id": "plws:546738",
+        "original_name": "Fried salsify (salsefia smażona)",
+        "current_name": "Fried Salsify"
+    },
+    {
+        "id": "plws:547718",
+        "original_name": "Dried Peeled Pears (Alternative Method)",
+        "current_name": "Dried Peeled Pears"
+    },
+    {
+        "id": "plws:547979",
+        "original_name": "Strucle postne drożdżowe (Lenten yeast loaves)",
+        "current_name": "Strucle Postne Drożdżowe"
+    },
+    {
+        "id": "plws:548311",
+        "original_name": "Piernik owsiany z marchwią (oat and carrot gingerbread)",
+        "current_name": "Piernik Owsiany Z Marchwią"
+    },
+    {
+        "id": "plws:548312",
+        "original_name": "Honeyless spiced gingerbread (piernik bez miodu)",
+        "current_name": "Honeyless Spiced Gingerbread"
+    },
+    {
+        "id": "plws:548313",
+        "original_name": "Mint gingerbread cookies (pierniczki miętowe)",
+        "current_name": "Mint Gingerbread Cookies"
+    },
+    {
+        "id": "plws:548319",
+        "original_name": "Paluszki na soku owocowym (fruit syrup cookie sticks)",
+        "current_name": "Paluszki Na Soku Owocowym"
+    },
+    {
+        "id": "plws:550085",
+        "original_name": "Kurczaki pieczone z beszamelem (Roast chickens glazed with béchamel)",
+        "current_name": "Kurczaki Pieczone Z Beszamelem"
+    },
+    {
+        "id": "plws:555186",
+        "original_name": "Czerechy (sour–sweet cherry hybrids) preserved in syrup",
+        "current_name": "Czerechy"
+    },
+    {
+        "id": "plws:555210",
+        "original_name": "Canned węgierka plums",
+        "current_name": "Canned Węgierka Plums"
+    },
+    {
+        "id": "plws:568702",
+        "original_name": "Jabłeczne serki (Apple Cheese, Alternative Method)",
+        "current_name": "Jabłeczne Serki"
+    },
+    {
+        "id": "plws:568705",
+        "original_name": "Jabłeczne serki krystalizowane (Crystallized Apple Cheese)",
+        "current_name": "Jabłeczne Serki Krystalizowane"
+    },
+    {
+        "id": "plws:568724",
+        "original_name": "Skórki pomarańczowe suszone w cukrze (Candied dried orange peels)",
+        "current_name": "Skórki Pomarańczowe Suszone W Cukrze"
+    },
+    {
+        "id": "plws:569058",
+        "original_name": "Tradycyjna kiełbasa wiejska wędzona (cold-smoked Polish country pork and beef kiełbasa)",
+        "current_name": "Tradycyjna Kiełbasa Wiejska Wędzona"
+    },
+    {
+        "id": "plws:569427",
+        "original_name": "Głowizna wielkanocna nadziewana (stuffed pig's head galantine)",
+        "current_name": "Głowizna Wielkanocna Nadziewana"
+    },
+    {
+        "id": "plws:569437",
+        "original_name": "Domowa biała kiełbasa wieprzowa do smażenia (homemade fresh pork kiełbasa for frying)",
+        "current_name": "Domowa Biała Kiełbasa Wieprzowa Do Smażenia"
+    },
+    {
+        "id": "plws:569439",
+        "original_name": "Półgęski zwijane bez kości wędzone (rolled boneless cold-smoked goose breasts)",
+        "current_name": "Półgęski Zwijane Bez Kości Wędzone"
+    },
+    {
+        "id": "plws:569444",
+        "original_name": "Kiszki kaszane (buckwheat blood sausage, kaszanka)",
+        "current_name": "Kiszki Kaszane"
+    },
+    {
+        "id": "plws:580269",
+        "original_name": "Timbale z makaronu (pasta timbale)",
+        "current_name": "Timbale Z Makaronu"
+    },
+    {
+        "id": "plws:580272",
+        "original_name": "Timbale z ryżu (rice timbale)",
+        "current_name": "Timbale Z Ryżu"
+    },
+    {
+        "id": "plws:580416",
+        "original_name": "Kotlety z włoszczyzny (root vegetable cutlets)",
+        "current_name": "Kotlety Z Włoszczyzny"
+    },
+    {
+        "id": "plws:580421",
+        "original_name": "Kotlety z jaj (hard-boiled egg cutlets)",
+        "current_name": "Kotlety Z Jaj"
+    },
+    {
+        "id": "plws:580431",
+        "original_name": "Kapusta faszerowana (stuffed whole savoy cabbage)",
+        "current_name": "Kapusta Faszerowana"
+    },
+    {
+        "id": "plws:580433",
+        "original_name": "Brukiew lub kalarepa faszerowana (stuffed rutabaga or kohlrabi)",
+        "current_name": "Brukiew Lub Kalarepa Faszerowana"
+    },
+    {
+        "id": "plws:580438",
+        "original_name": "Grzyby suszone faszerowane (stuffed dried mushrooms)",
+        "current_name": "Grzyby Suszone Faszerowane"
+    },
+    {
+        "id": "plws:580444",
+        "original_name": "Omlet biszkoptowy do nadziewania (puffy soufflé omelette)",
+        "current_name": "Omlet Biszkoptowy Do Nadziewania"
+    },
+    {
+        "id": "plws:580456",
+        "original_name": "Bliny gryczane zaparzane (scalded buckwheat blini)",
+        "current_name": "Bliny Gryczane Zaparzane"
+    },
+    {
+        "id": "plws:580457",
+        "original_name": "Bliny pszenne (wheat blini)",
+        "current_name": "Bliny Pszenne"
+    },
+    {
+        "id": "plws:580458",
+        "original_name": "Bliny bardzo smaczne (yeast blini)",
+        "current_name": "Bliny Bardzo Smaczne"
+    },
+    {
+        "id": "plws:580459",
+        "original_name": "Bliny kartoflane (potato blini)",
+        "current_name": "Bliny Kartoflane"
+    },
+    {
+        "id": "plws:580460",
+        "original_name": "Hreczuchy (buckwheat fritters)",
+        "current_name": "Hreczuchy"
+    },
+    {
+        "id": "plws:580472",
+        "original_name": "Grzyby z kaszą gryczaną (porcini mushrooms with buckwheat groats)",
+        "current_name": "Grzyby Z Kaszą Gryczaną"
+    }
+]
