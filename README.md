@@ -64,6 +64,9 @@ The project currently includes 20 sample recipes stored in `recipes.json`. The O
 2. Enter the ingredients available at home.
 3. Submit the ingredients.
 4. Review the recommended recipes and cooking instructions.
+5. The interface also lets you filter results by cooking time, category and diet
+(vegetarian or vegan). See [docs/user-guide.md](docs/user-guide.md) for
+screenshots and a step-by-step guide.
 
 ## Project History
 
@@ -77,9 +80,7 @@ The project is developed incrementally using Git and GitHub. Commits document th
 - Team Member 4: Ceren Torun
 
 ## Future Improvements
-
-- Dietary preference filters.
-- Vegetarian and vegan recipe options.
+ 
 - User accounts and favorite recipes.
 - Improved AI-generated recipe suggestions.
 
