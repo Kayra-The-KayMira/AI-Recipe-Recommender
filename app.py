@@ -10,8 +10,11 @@ API summary (details: docs/api_contract.md):
 """
 
 import logging
+from pathlib import Path
+import random
+import re
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, current_app, jsonify, render_template, request, url_for
 
 from data_loader import load_recipes
 from recommender import recommend_recipes
@@ -28,6 +31,42 @@ DEFAULT_LIMIT = 50            # how many recipes to return when no limit is give
 MAX_LIMIT = 100               # highest limit a client may request
 AI_POOL_SIZE = 100            # compute the AI score for this many best candidates
 PAGE_LIMIT = 50               # maximum number of recipes shown on the home page
+FEATURED_LIMIT = 8            # number of dishes shown in Today's Specials
+
+RECIPE_IMAGES_DIR = "images/recipes"
+CATEGORY_IMAGES_DIR = "images/categories"
+DEFAULT_IMAGE_PATH = f"{CATEGORY_IMAGES_DIR}/default.jpg"
+
+# Category fallback photos matched to the lowercase categories in dataset/recipes.jsonl.
+CATEGORY_IMAGES = {
+    "breakfast": f"{CATEGORY_IMAGES_DIR}/breakfast.jpg",
+    "dessert": f"{CATEGORY_IMAGES_DIR}/dessert.jpg",
+    "dinner": f"{CATEGORY_IMAGES_DIR}/dinner.jpg",
+    "drink": f"{CATEGORY_IMAGES_DIR}/drink.jpg",
+    "lunch": f"{CATEGORY_IMAGES_DIR}/lunch.jpg",
+    "other": f"{CATEGORY_IMAGES_DIR}/other.jpg",
+    "snack": f"{CATEGORY_IMAGES_DIR}/snack.jpg",
+}
+
+# Explicit mappings from dataset/en.jsonl recipe IDs to existing photos
+# stored under static/images/recipes/.
+RECIPE_IMAGES = {
+    "plwb:13612": f"{RECIPE_IMAGES_DIR}/baked-potatoes.jpg",   # Stuffed baked potatoes
+    "plwb:17002": f"{RECIPE_IMAGES_DIR}/cheese-omelette.jpg",  # Cheese and herb omelette
+    "plwb:23477": f"{RECIPE_IMAGES_DIR}/chicken-rice.jpg",     # Baked rice with chicken and mushrooms
+    "plwb:23609": f"{RECIPE_IMAGES_DIR}/chicken-salad.jpg",    # Layered chicken gyros salad
+    "plwb:18065": f"{RECIPE_IMAGES_DIR}/fried-rice.jpg",       # Chinese stir-fried beef and rice
+    "plwb:14998": f"{RECIPE_IMAGES_DIR}/fruit-salad.jpg",      # Tropical fruit salad
+    "plwb:62522": f"{RECIPE_IMAGES_DIR}/garlic-bread.jpg",     # Garlic bread
+    "plwb:56094": f"{RECIPE_IMAGES_DIR}/greek-salad.jpg",      # Greek salad (choriatiki)
+    "plwb:56134": f"{RECIPE_IMAGES_DIR}/lentil-soup.jpg",      # Bulgarian lentil soup
+    "plwb:12169": f"{RECIPE_IMAGES_DIR}/mashed-potatoes.jpg",  # Mashed potatoes with sauerkraut
+    "plwb:1440": f"{RECIPE_IMAGES_DIR}/mushroom-pasta.jpg",    # Pasta with honey mushrooms
+    "plwb:21802": f"{RECIPE_IMAGES_DIR}/pancakes.jpg",         # Thick yeast pancakes
+    "plwb:1533": f"{RECIPE_IMAGES_DIR}/tomato-pasta.jpg",      # Pasta with tomato and sour cream sauce
+    "plwb:20845": f"{RECIPE_IMAGES_DIR}/tomato-soup.jpg",      # Traditional tomato soup
+    "plwb:15335": f"{RECIPE_IMAGES_DIR}/vegetable-soup.jpg",   # Creamy vegetable soup with dill
+}
 
 # Simple keyword lists used when a recipe has no tags in the dataset.
 MEAT_WORDS = {
@@ -66,6 +105,61 @@ def _words(ingredient):
 def _tags(recipe):
     tags = recipe.get("tags")
     return set(tags) if isinstance(tags, (list, tuple, set)) else None
+
+
+def _slugify_name(name):
+    return re.sub(r"[^a-z0-9]+", "-", str(name).lower()).strip("-")
+
+
+def _safe_static_file_exists(relative_path):
+    """Checks that a relative path stays inside static/ and points to a real file."""
+    static_folder = current_app.static_folder
+    if not static_folder or not relative_path:
+        return False
+    root = Path(static_folder).resolve()
+    candidate = (root / relative_path).resolve()
+    try:
+        candidate.relative_to(root)
+    except ValueError:
+        return False
+    return candidate.is_file()
+
+
+def resolve_recipe_image(recipe):
+    """Returns (image_url, is_category_fallback) for a recipe.
+
+    Priority order:
+    1. Explicit ``image`` field (http/https URL or existing file under static/).
+    2. Explicit dataset ID mapping in RECIPE_IMAGES (when the file exists).
+    3. Exact recipe-name slug match under static/images/recipes/<slug>.jpg.
+    4. Category fallback under static/images/categories/<category>.jpg.
+    5. Generic default fallback static/images/categories/default.jpg.
+    """
+    custom_image = recipe.get("image")
+    if isinstance(custom_image, str):
+        custom_image = custom_image.strip()
+        if custom_image.startswith(("http://", "https://")):
+            return custom_image, False
+        if custom_image.startswith("/static/"):
+            custom_image = custom_image[len("/static/"):]
+        if custom_image and _safe_static_file_exists(custom_image):
+            return url_for("static", filename=custom_image), False
+
+    recipe_id = recipe.get("id")
+    mapped_path = RECIPE_IMAGES.get(recipe_id) if recipe_id else None
+    if mapped_path and _safe_static_file_exists(mapped_path):
+        return url_for("static", filename=mapped_path), False
+
+    name = recipe.get("name")
+    if name:
+        slug = _slugify_name(name)
+        slug_path = f"{RECIPE_IMAGES_DIR}/{slug}.jpg"
+        if slug and _safe_static_file_exists(slug_path):
+            return url_for("static", filename=slug_path), False
+
+    category = (recipe.get("category") or "").strip().lower()
+    fallback_path = CATEGORY_IMAGES.get(category, DEFAULT_IMAGE_PATH)
+    return url_for("static", filename=fallback_path), True
 
 
 def is_vegetarian(recipe):
@@ -204,8 +298,13 @@ def parse_flag(data, name):
     return value
 
 
-def format_recipe(recipe):
+def format_recipe(recipe, image_info=None):
     """Picks the fields the frontend needs from the algorithm output."""
+    if image_info is None:
+        image_url, is_category_fallback = resolve_recipe_image(recipe)
+    else:
+        image_url, is_category_fallback = image_info
+
     return {
         "id": recipe.get("id"),
         "name": recipe.get("name"),
@@ -225,7 +324,22 @@ def format_recipe(recipe):
         "recommendation_score": recipe.get("recommendation_score"),
         "is_vegetarian": is_vegetarian(recipe),
         "is_vegan": is_vegan(recipe),
+        "image_url": image_url,
+        "is_category_fallback": is_category_fallback,
     }
+
+
+def get_featured_recipes(recipes, limit=FEATURED_LIMIT):
+    """Selects up to `limit` recipes that have their own custom photo."""
+    pool = []
+    for recipe in recipes:
+        image_url, is_fallback = resolve_recipe_image(recipe)
+        if not is_fallback:
+            pool.append(format_recipe(recipe, image_info=(image_url, is_fallback)))
+
+    if len(pool) <= limit:
+        return pool
+    return random.sample(pool, limit)
 
 
 # ---------------------------------------------------------------------------
@@ -341,9 +455,11 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
 
     @app.route("/", methods=["GET", "POST"])
     def index():
-        """Home page. When the form is submitted it computes and shows recommendations."""
+        """Home page. Shows featured dishes initially, or results on form submit."""
         recipes_out = []
+        featured_out = []
         ingredients_input = ""
+        default_image_url = url_for("static", filename=DEFAULT_IMAGE_PATH)
 
         if request.method == "POST":
             ingredients_input = request.form.get("ingredients", "")
@@ -354,11 +470,15 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
                 )
             except ApiError:
                 recipes_out = []  # show no results for invalid input
+        else:
+            featured_out = get_featured_recipes(app.config["RECIPES"])
 
         return render_template(
             "index.html",
             recipes=recipes_out,
+            featured_recipes=featured_out,
             ingredients_input=ingredients_input,
+            default_image_url=default_image_url,
         )
 
     # ------------------------------ API -----------------------------------
