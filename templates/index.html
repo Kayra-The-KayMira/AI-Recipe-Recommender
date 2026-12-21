@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Recipe Recommender</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    <header class="hero">
-        <div class="hero-icon" aria-hidden="true">🍳</div>
-        <h1>AI Recipe Recommender</h1>
-        <p>Enter the ingredients you have, separated by commas.</p>
+<body data-default-image="{{ default_image_url }}">
+
+    <section class="intro">
+        <p class="brand">AI Recipe Recommender</p>
+        <h1>What can you cook with what you have?</h1>
+        <p>List your ingredients and we rank recipes by how many of them you already own.</p>
 
         <form method="POST" class="search-form">
             <input
@@ -20,17 +22,64 @@
                 name="ingredients"
                 placeholder="egg, cheese, tomato"
                 value="{{ ingredients_input }}"
-                aria-label="Ingredients"
+                aria-label="Ingredients, separated by commas"
+                autocomplete="off"
                 required
             >
-            <button type="submit">Find Recipes</button>
+            <button type="submit">Find recipes</button>
         </form>
-    </header>
+
+        <div id="steps" class="examples"{% if recipes %} hidden{% endif %}>
+            <span>Not sure where to start? Try</span>
+            <button type="button" data-example="egg, cheese, tomato">egg, cheese, tomato</button>
+            <button type="button" data-example="pasta, tomato, garlic">pasta, tomato, garlic</button>
+            <button type="button" data-example="rice, chicken, onion">rice, chicken, onion</button>
+        </div>
+    </section>
 
     <main class="container">
-        {% if recipes %}
-            <h2>Recommended Recipes</h2>
+        <section id="featured" class="featured"{% if not featured_recipes %} hidden{% endif %}>
+            <div class="section-header">
+                <h2 class="section-title">Today's Specials</h2>
+                <p class="section-subtitle">Hand-picked dishes from our recipe collection</p>
+            </div>
 
+            <div class="recipe-grid">
+                {% for recipe in featured_recipes %}
+                <article class="dish featured-dish">
+                    <div class="dish-media">
+                        <img
+                            class="dish-photo"
+                            src="{{ recipe.image_url }}"
+                            alt="{{ recipe.name }}"
+                            loading="lazy"
+                            onerror="if (!this.dataset.fallbackTried && this.getAttribute('src') !== '{{ default_image_url }}') { this.dataset.fallbackTried = '1'; this.src = '{{ default_image_url }}'; } else { this.onerror = null; this.closest('.dish').classList.add('no-photo'); }"
+                        >
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-line">
+                            <span class="dish-name">{{ recipe.name }}</span>
+                            {% if recipe.cooking_time is not none %}
+                            <span class="dish-leader" aria-hidden="true"></span>
+                            <span class="dish-time">{{ recipe.cooking_time }} min</span>
+                            {% endif %}
+                        </h3>
+                        <p class="dish-meta">
+                            {% if recipe.category %}<span class="dish-category">{{ recipe.category }}</span>{% endif %}
+                            {% if recipe.servings %}<span>Serves {{ recipe.servings }}</span>{% endif %}
+                        </p>
+                        {% if recipe.summary %}<p class="dish-desc">{{ recipe.summary }}</p>{% endif %}
+                        {% if recipe.ingredients %}
+                        <p class="dish-list"><strong>Ingredients</strong> {{ recipe.ingredients[:6] | join(", ") }}{% if recipe.ingredients | length > 6 %}...{% endif %}</p>
+                        <button type="button" class="featured-action" data-example="{{ recipe.ingredients[:4] | join(', ') }}">Find similar recipes</button>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="results"{% if not recipes %} hidden{% endif %}>
             <div class="filters">
                 <label>
                     Cooking time
@@ -59,87 +108,51 @@
                 </label>
             </div>
 
-            <p id="no-filter-results" class="empty" hidden>
-                No recipes match these filters.
-            </p>
-
-            <div class="recipe-grid">
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+            <div id="recipe-grid" class="recipe-grid">
+                {# Server-side copy of the results (used when the form is sent without JavaScript) #}
                 {% for recipe in recipes %}
-                    <article
-                        class="recipe-card"
-                        data-time="{{ recipe.cooking_time }}"
-                        data-category="{{ recipe.category or '' }}"
-                        data-ingredients="{{ (recipe.matching_ingredients + recipe.missing_ingredients) | join('|') }}"
-                    >
-                        {% if loop.first %}
-                            <span class="top-pick">⭐ Top pick</span>
+                <article class="dish{% if loop.first %} dish-top{% endif %}">
+                    <div class="dish-media">
+                        <img
+                            class="dish-photo"
+                            src="{{ recipe.image_url }}"
+                            alt="{{ recipe.name }}"
+                            loading="lazy"
+                            onerror="if (!this.dataset.fallbackTried && this.getAttribute('src') !== '{{ default_image_url }}') { this.dataset.fallbackTried = '1'; this.src = '{{ default_image_url }}'; } else { this.onerror = null; this.closest('.dish').classList.add('no-photo'); }"
+                        >
+                        {% if recipe.is_category_fallback %}
+                        <span class="photo-badge">Category preview</span>
                         {% endif %}
-
-                        <div class="card-header">
-                            <h3>{{ recipe.name }}</h3>
-                            <div class="match-ring" style="--match: {{ recipe.match_percentage }}">
-                                <span>{{ recipe.match_percentage | round | int }}%</span>
-                            </div>
-                        </div>
-
-                        <div class="badges">
-                            <span class="badge">⏱️ {{ recipe.cooking_time }} min</span>
-                            {% if recipe.category %}
-                                <span class="badge">🍽️ {{ recipe.category }}</span>
+                    </div>
+                    <div class="dish-body">
+                        {% if loop.first %}<p class="top-pick">Top pick</p>{% endif %}
+                        <h3 class="dish-line">
+                            <span class="dish-name">{{ recipe.name }}</span>
+                            {% if recipe.cooking_time is not none %}
+                            <span class="dish-leader" aria-hidden="true"></span>
+                            <span class="dish-time">{{ recipe.cooking_time }} min</span>
                             {% endif %}
-                            {% if recipe.servings %}
-                                <span class="badge">👥 Servings: {{ recipe.servings }}</span>
-                            {% endif %}
-                        </div>
-
-                        {% if recipe.instructions %}
-                            <p class="instructions">{{ recipe.instructions }}</p>
+                        </h3>
+                        <p class="dish-meta">
+                            {% if recipe.category %}<span class="dish-category">{{ recipe.category }}</span>{% endif %}
+                            {% if recipe.servings %}<span>Serves {{ recipe.servings }}</span>{% endif %}
+                            <span class="dish-match">{{ recipe.match_percentage | round | int }}% match</span>
+                        </p>
+                        {% if recipe.instructions %}<p class="dish-desc">{{ recipe.instructions }}</p>{% endif %}
+                        {% if recipe.matching_ingredients %}
+                        <p class="dish-list"><strong>You have</strong> {{ recipe.matching_ingredients | join(", ") }}</p>
                         {% endif %}
-
-                        <h4>You have</h4>
-                        <ul class="chips">
-                            {% for item in recipe.matching_ingredients %}
-                                <li class="chip chip-have">✓ {{ item }}</li>
-                            {% endfor %}
-                        </ul>
-
                         {% if recipe.missing_ingredients %}
-                            <h4>Missing</h4>
-                            <ul class="chips">
-                                {% for item in recipe.missing_ingredients %}
-                                    <li class="chip chip-missing">+ {{ item }}</li>
-                                {% endfor %}
-                            </ul>
+                        <p class="dish-list dish-missing"><strong>Missing</strong> {{ recipe.missing_ingredients | join(", ") }}</p>
                         {% else %}
-                            <p class="complete">🎉 You have all the ingredients!</p>
+                        <p class="dish-list dish-complete">You have everything this recipe needs.</p>
                         {% endif %}
-                    </article>
+                    </div>
+                </article>
                 {% endfor %}
             </div>
-        {% elif ingredients_input %}
-            <div class="empty">
-                <div class="empty-icon" aria-hidden="true">🔍</div>
-                <p>No matching recipes found. Try different ingredients.</p>
-            </div>
-        {% else %}
-            <div class="steps">
-                <div class="step">
-                    <div class="step-icon" aria-hidden="true">🥕</div>
-                    <h3>Add ingredients</h3>
-                    <p>Type what you have at home.</p>
-                </div>
-                <div class="step">
-                    <div class="step-icon" aria-hidden="true">✨</div>
-                    <h3>Get suggestions</h3>
-                    <p>We find recipes that match.</p>
-                </div>
-                <div class="step">
-                    <div class="step-icon" aria-hidden="true">👩‍🍳</div>
-                    <h3>Start cooking</h3>
-                    <p>See what you have and what is missing.</p>
-                </div>
-            </div>
-        {% endif %}
+        </section>
     </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>

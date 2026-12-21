@@ -139,3 +139,9 @@ The generated embeddings are used to calculate semantic similarity between recip
 - Recipe similarity scores do not guarantee that two recipes are interchangeable.
 - The dataset is limited by the information available in its original sources.
 - Original source licensing and attribution requirements must be respected.
+  
+- ## 9. Recipe Photos
+
+The recipe photos in `static/images/recipes/` were collected through web
+image search (Google Images) for educational purposes only. They are not
+licensed for redistribution, and the original owners keep their rights.
