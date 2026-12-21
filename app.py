@@ -1,4 +1,3 @@
-"""Flask backend for the AI Recipe Recommender.
 
 This file connects the frontend (HTML/JS) with the recommendation algorithm (recommender.py).
 Recipes are loaded from the real dataset in the dataset/ folder with data_loader.py.
@@ -73,6 +72,7 @@ MEAT_WORDS = {
     "chicken", "beef", "meat", "pork", "lamb", "turkey", "ham", "bacon",
     "sausage", "fish", "tuna", "salmon", "shrimp", "anchovy", "anchovies",
 }
+
 ANIMAL_PRODUCT_WORDS = {
     "egg", "eggs", "cheese", "milk", "butter", "cream", "honey",
     "mayonnaise", "yogurt", "yoghurt", "gelatin",
@@ -177,8 +177,10 @@ def is_vegan(recipe):
         return "vegan" in tags
     if not is_vegetarian(recipe):
         return False
+
     return not any(
-        _words(i) & ANIMAL_PRODUCT_WORDS for i in recipe.get("ingredients", [])
+        _words(ingredient) & ANIMAL_PRODUCT_WORDS
+        for ingredient in recipe.get("ingredients", [])
     )
 
 
@@ -230,19 +232,25 @@ def parse_ingredients(value):
         )
 
     cleaned = []
+
     for item in value:
+
         if not isinstance(item, str):
             raise ApiError(
                 "invalid_ingredients", "Every ingredient must be text (a string)."
             )
+
         item = " ".join(item.split()).lower()
+
         if not item:
             continue
+
         if len(item) > MAX_INGREDIENT_LENGTH:
             raise ApiError(
                 "invalid_ingredients",
                 f"An ingredient name can have at most {MAX_INGREDIENT_LENGTH} characters.",
             )
+
         if item not in cleaned:
             cleaned.append(item)
 
@@ -285,14 +293,17 @@ def parse_limit(value):
         raise ApiError(
             "invalid_limit", f"'limit' must be between 1 and {MAX_LIMIT}."
         )
+
     return value
 
 
 def parse_flag(data, name):
     """Validates true/false fields such as vegan and vegetarian."""
     value = data.get(name, False)
+
     if value is None:
         return False
+
     if not isinstance(value, bool):
         raise ApiError(f"invalid_{name}", f"'{name}' must be true or false.")
     return value
@@ -354,9 +365,11 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
     ai_pool_size : the AI score is computed only for this many best recipes
                    (if 0 or None it is computed for all matching recipes)
     """
+
     app = Flask(__name__)
     app.json.ensure_ascii = False  # keep non-ASCII characters readable
 
+    # Load already-cleaned recipes.
     if recipes is None:
         recipes = load_dataset()
     else:
@@ -368,6 +381,7 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
 
     def get_recipes():
         data = app.config["RECIPES"]
+
         if not data:
             raise ApiError(
                 "data_unavailable",
@@ -375,6 +389,7 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
                 "(en.jsonl and recipes.jsonl).",
                 503,
             )
+
         return data
 
     def rank(ingredients, max_time, candidates, limit):
@@ -426,15 +441,23 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
                     "Unknown category. Valid categories: "
                     + ", ".join(sorted(known.values())),
                 )
+
             candidates = [
                 r for r in candidates
                 if (r.get("category") or "").lower() == category.strip().lower()
             ]
 
         if vegan:
-            candidates = [r for r in candidates if is_vegan(r)]
+            candidates = [
+                recipe for recipe in candidates
+                if is_vegan(recipe)
+            ]
+
         elif vegetarian:
-            candidates = [r for r in candidates if is_vegetarian(r)]
+            candidates = [
+                recipe for recipe in candidates
+                if is_vegetarian(recipe)
+            ]
 
         if not candidates:
             return [], 0
@@ -462,7 +485,12 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
         default_image_url = url_for("static", filename=DEFAULT_IMAGE_PATH)
 
         if request.method == "POST":
-            ingredients_input = request.form.get("ingredients", "")
+
+            ingredients_input = request.form.get(
+                "ingredients",
+                ""
+            )
+
             try:
                 ingredients = parse_ingredients(ingredients_input)
                 recipes_out, _total = run_recommendation(
@@ -481,11 +509,18 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
             default_image_url=default_image_url,
         )
 
-    # ------------------------------ API -----------------------------------
+    # -----------------------------------------------------------------------
+    # API endpoints
+    # -----------------------------------------------------------------------
 
     @app.get("/api/health")
     def health():
-        return jsonify({"status": "ok", "recipe_count": len(app.config["RECIPES"])})
+        """Check server status and loaded recipe count."""
+
+        return jsonify({
+            "status": "ok",
+            "recipe_count": len(app.config["RECIPES"])
+        })
 
     @app.get("/api/categories")
     def categories():
@@ -494,13 +529,17 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
 
     @app.post("/api/recommend")
     def recommend():
+        """Generate recipe recommendations."""
+
         data = request.get_json(silent=True)
+
         if data is None:
             raise ApiError(
                 "invalid_json",
                 "The request body must be valid JSON "
                 "(Content-Type: application/json).",
             )
+
         if not isinstance(data, dict):
             raise ApiError("invalid_json", "The JSON must be an object ({...}).")
 
@@ -508,6 +547,7 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
         max_time = parse_max_time(data.get("max_cooking_time"))
         limit = parse_limit(data.get("limit"))
         category = data.get("category")
+
         if category is not None and not isinstance(category, str):
             raise ApiError("invalid_category", "'category' must be text.")
         vegetarian = parse_flag(data, "vegetarian")
@@ -526,15 +566,19 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
     # --------------------------- Error handling ----------------------------
 
     @app.errorhandler(ApiError)
-    def handle_api_error(err):
-        return error_response(err.code, err.message, err.status)
+    def handle_api_error(error):
+        return error_response(
+            error.code,
+            error.message,
+            error.status
+        )
 
     @app.errorhandler(404)
     def handle_404(_err):
         return error_response("not_found", "This address does not exist.", 404)
 
     @app.errorhandler(405)
-    def handle_405(_err):
+    def handle_405(_error):
         return error_response(
             "method_not_allowed", "This address does not support this request method.", 405
         )
@@ -546,7 +590,15 @@ def create_app(recipes=None, use_ai=True, ai_pool_size=AI_POOL_SIZE):
     return app
 
 
+# ---------------------------------------------------------------------------
+# Application entry point
+# ---------------------------------------------------------------------------
+
+# Import used for handling JSON loading errors.
+import json
+
 app = create_app()
+
 
 if __name__ == "__main__":
     app.run(debug=True)
