@@ -440,7 +440,7 @@ def test_real_dataset_home_page_with_search():
     real = create_app(use_ai=False).test_client()
     r = real.post("/", data={"ingredients": "egg, cheese"})
     assert r.status_code == 200
-    assert b"recipe-card" in r.data or b"Recommended" in r.data
+    assert b"dish-name" in r.data
 
 
 def test_dataset_load_failure_gives_clear_error(monkeypatch):
