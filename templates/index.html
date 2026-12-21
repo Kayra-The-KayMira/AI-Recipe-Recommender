@@ -1,59 +1,105 @@
 <!DOCTYPE html>
-<html lang = "en">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name = "viewport" content="width = device-width, initial-scale = 1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Recipe Recommender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>AI Recipe Recommender</h1>
+    
+    <section class="intro">
+        <p class="brand">AI Recipe Recommender</p>
+        <h1>What can you cook with what you have?</h1>
+        <p>List your ingredients and we rank recipes by how many of them you already own.</p>
 
-    <p>Enter the ingredients you have, separated by commas.</p>
+        <form method="POST" class="search-form">
+            <input
+                type="text"
+                name="ingredients"
+                placeholder="egg, cheese, tomato"
+                value="{{ ingredients_input }}"
+                aria-label="Ingredients, separated by commas"
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Find recipes</button>
+        </form>
 
-    <form method="POST">
-        <input
-            type = "text"
-            name = "ingredients"
-            placeholder = "egg, cheese, tomato"
-            value = "{{ ingredients_input}}"
-            required
-        >
-        <button type = "submit">Find Recipes</button>
-    </form>
+        <div id="steps" class="examples"{% if recipes %} hidden{% endif %}>
+            <span>Not sure where to start? Try</span>
+            <button type="button" data-example="egg, cheese, tomato">egg, cheese, tomato</button>
+            <button type="button" data-example="pasta, tomato, garlic">pasta, tomato, garlic</button>
+            <button type="button" data-example="rice, chicken, onion">rice, chicken, onion</button>
+        </div>
+    </section>
 
-    {% if recipes %}
-        <h2>Recommended Recipes</h2>
+    <main class="container">
+        <section id="results"{% if not recipes %} hidden{% endif %}>
+            <div class="filters">
+                <label>
+                    Cooking time
+                    <select id="time-filter">
+                        <option value="">Any time</option>
+                        <option value="10">10 min or less</option>
+                        <option value="20">20 min or less</option>
+                        <option value="30">30 min or less</option>
+                    </select>
+                </label>
 
-        {% for recipe in recipes %}
-            <article>
-                <h3>{{ recipe.name }}</h3>
+                <label id="category-group" hidden>
+                    Category
+                    <select id="category-filter">
+                        <option value="">All categories</option>
+                    </select>
+                </label>
 
-                <p>
-                    Cooking time:
-                    {{ recipe.cooking_time }} minutes
-                </p>
+                <label>
+                    Diet
+                    <select id="diet-filter">
+                        <option value="">Everything</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                    </select>
+                </label>
+            </div>
 
-                <p>{{ recipe.instructions }}</p>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+            <div id="recipe-grid" class="recipe-grid">
+                {# Server-side copy of the results (used when the form is sent without JavaScript) #}
+                {% for recipe in recipes %}
+                <article class="dish no-photo{% if loop.first %} dish-top{% endif %}">
+                    <div class="dish-body">
+                        {% if loop.first %}<p class="top-pick">Top pick</p>{% endif %}
+                        <h3 class="dish-line">
+                            <span class="dish-name">{{ recipe.name }}</span>
+                            <span class="dish-leader" aria-hidden="true"></span>
+                            <span class="dish-time">{{ recipe.cooking_time }} min</span>
+                        </h3>
+                        <p class="dish-meta">
+                            {% if recipe.category %}<span>{{ recipe.category }}</span>{% endif %}
+                            {% if recipe.servings %}<span>Serves {{ recipe.servings }}</span>{% endif %}
+                            <span class="dish-match">{{ recipe.match_percentage | round | int }}% match</span>
+                        </p>
+                        {% if recipe.instructions %}<p class="dish-desc">{{ recipe.instructions }}</p>{% endif %}
+                        {% if recipe.matching_ingredients %}
+                        <p class="dish-list"><strong>You have</strong> {{ recipe.matching_ingredients | join(", ") }}</p>
+                        {% endif %}
+                        {% if recipe.missing_ingredients %}
+                        <p class="dish-list dish-missing"><strong>Missing</strong> {{ recipe.missing_ingredients | join(", ") }}</p>
+                        {% else %}
+                        <p class="dish-list dish-complete">You have everything this recipe needs.</p>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
 
-                <p>
-                    Matching ingredients:
-                    {{ recipe.matching_ingredients | join(",") }}
-                </p>
-                 
-                {% if recipe.missing_ingredients %}
-                    <p>
-                        Missing ingredients:
-                        {{ recipe.missing_ingredients | join(",") }}
-                    </p>
-                {% else %}
-                    <p>You have all the ingredients!</p>
-                {% endif %}
-            </article>
-            <hr>
-        {% endfor %}
-
-    {% elif ingredients_input %}
-        <p>No matching recipes found. Try different ingredients.</p>
-    {% endif %}
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
