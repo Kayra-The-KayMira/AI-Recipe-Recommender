@@ -5,9 +5,11 @@ const timeFilter = document.getElementById("time-filter");
 const categoryFilter = document.getElementById("category-filter");
 const dietFilter = document.getElementById("diet-filter");
 const steps = document.getElementById("steps");
+const featured = document.getElementById("featured");
 const results = document.getElementById("results");
 const statusBox = document.getElementById("status");
 const grid = document.getElementById("recipe-grid");
+const defaultImageUrl = document.body.dataset.defaultImage || "/static/images/categories/default.jpg";
 
 let latestSearch = 0; // ignores slow answers of older searches
 
@@ -62,27 +64,48 @@ function setStatus(message, isError = false) {
     statusBox.classList.toggle("error", isError);
 }
 
-// Photo file name from the recipe name: "Greek Salad" -> greek-salad.jpg
-function photoSlug(name) {
-    return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// Retry with the default image once; hide the media slot if that also fails
+function attachImageFallback(container) {
+    container.querySelectorAll(".dish-photo").forEach((photo) => {
+        const onError = () => {
+            const currentSrc = photo.getAttribute("src") || "";
+            if (!photo.dataset.fallbackTried && currentSrc !== defaultImageUrl) {
+                photo.dataset.fallbackTried = "1";
+                photo.src = defaultImageUrl;
+                return;
+            }
+            photo.removeEventListener("error", onError);
+            photo.closest(".dish")?.classList.add("no-photo");
+        };
+        photo.addEventListener("error", onError);
+    });
 }
 
 function cardHtml(recipe, index) {
     const percent = Math.max(0, Math.min(100, Number(recipe.match_percentage) || 0));
     const have = (recipe.matching_ingredients || []).map(esc).join(", ");
     const missing = (recipe.missing_ingredients || []).map(esc).join(", ");
-    const category = recipe.category ? `<span>${esc(recipe.category)}</span>` : "";
+    const category = recipe.category ? `<span class="dish-category">${esc(recipe.category)}</span>` : "";
     const servings = recipe.servings ? `<span>Serves ${esc(recipe.servings)}</span>` : "";
+    const timeHtml = recipe.cooking_time != null
+        ? `<span class="dish-leader" aria-hidden="true"></span><span class="dish-time">${esc(recipe.cooking_time)} min</span>`
+        : "";
+    const imageUrl = recipe.image_url || defaultImageUrl;
+    const badgeHtml = recipe.is_category_fallback
+        ? '<span class="photo-badge">Category preview</span>'
+        : "";
 
     return `
         <article class="dish${index === 0 ? " dish-top" : ""}">
-            <img class="dish-photo" src="/static/images/recipes/${photoSlug(recipe.name)}.jpg" alt="" loading="lazy">
+            <div class="dish-media">
+                <img class="dish-photo" src="${esc(imageUrl)}" alt="${esc(recipe.name)}" loading="lazy">
+                ${badgeHtml}
+            </div>
             <div class="dish-body">
             ${index === 0 ? '<p class="top-pick">Top pick</p>' : ""}
             <h3 class="dish-line">
                 <span class="dish-name">${esc(recipe.name)}</span>
-                <span class="dish-leader" aria-hidden="true"></span>
-                <span class="dish-time">${esc(recipe.cooking_time)} min</span>
+                ${timeHtml}
             </h3>
             <p class="dish-meta">${category}${servings}<span class="dish-match">${Math.round(percent)}% match</span></p>
             ${recipe.instructions ? `<p class="dish-desc">${esc(recipe.instructions)}</p>` : ""}
@@ -116,6 +139,9 @@ async function search() {
 
     const searchId = ++latestSearch;
     steps.hidden = true;
+    if (featured) {
+        featured.hidden = true;
+    }
     results.hidden = false;
     setStatus("Searching...");
 
@@ -130,10 +156,7 @@ async function search() {
         }
 
         grid.innerHTML = data.recipes.map(cardHtml).join("");
-        // A recipe without a photo file simply shows no picture
-        grid.querySelectorAll(".dish-photo").forEach((photo) => {
-            photo.addEventListener("error", () => photo.closest(".dish").classList.add("no-photo"));
-        });
+        attachImageFallback(grid);
         setStatus(data.recipes.length ? "" : "No matching recipes found. Try different ingredients or filters.");
     } catch (error) {
         if (searchId !== latestSearch) {

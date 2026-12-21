@@ -25,7 +25,7 @@ body {
 .intro {
     max-width: 44rem;
     margin: 0 auto;
-    padding: clamp(2.5rem, 8vw, 5rem) 1.25rem 2rem;
+    padding: 2rem 1.25rem 1.25rem;;
     text-align: center;
 }
 
@@ -88,6 +88,44 @@ h1 {
 
 .container { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
 
+.featured { margin-top: 0.5rem; }
+
+.section-header {
+    text-align: center;
+    padding: 1.25rem 0 1rem;
+    margin-bottom: 0.5rem;
+    border-top: 3px double var(--line);
+    border-bottom: 3px double var(--line);
+}
+
+.section-title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.75rem, 4vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.section-subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.featured-action {
+    margin-top: 0.5rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--wine);
+    background: none;
+    border: 0;
+    border-bottom: 1px dotted var(--wine);
+    cursor: pointer;
+}
+
+.featured-action:hover { color: #5e1721; }
+
 .filters {
     display: flex;
     flex-wrap: wrap;
@@ -134,6 +172,7 @@ h1 {
 .dish-time { font-family: "Karla", sans-serif; font-size: 1rem; white-space: nowrap; }
 
 .dish-meta { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: 0.92rem; color: var(--muted); }
+.dish-category { text-transform: capitalize; }
 .dish-match { font-weight: 700; color: var(--ink); }
 
 .dish-desc { margin: 0.6rem 0; font-style: italic; color: var(--muted); }
@@ -150,20 +189,44 @@ h1 {
     gap: 0 3.5rem;
 }
 
-.dish { display: grid; grid-template-columns: 9rem 1fr; gap: 1.25rem; align-items: start; }
+.dish { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1.25rem; align-items: start; }
 .dish.no-photo { grid-template-columns: 1fr; }
-.no-photo .dish-photo { display: none; }
+.no-photo .dish-media { display: none; }
+
+.dish-media {
+    position: relative;
+    width: 100%;
+}
 
 .dish-photo {
+    display: block;
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 3px;
     background: var(--line);
 }
 
+.photo-badge {
+    position: absolute;
+    left: 0.35rem;
+    right: 0.35rem;
+    bottom: 0.35rem;
+    padding: 0.14rem 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    text-align: center;
+    color: #ffffff;
+    background: rgba(27, 36, 48, 0.78);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
 @media (max-width: 560px) {
-    .dish { grid-template-columns: 6rem 1fr; gap: 0.9rem; }
+    .dish { grid-template-columns: 6.5rem 1fr; gap: 0.9rem; }
     .search-form { flex-direction: column; }
     .dish-name { font-size: 1.4rem; }
+    .photo-badge { font-size: 0.6rem; padding: 0.1rem 0.25rem; }
 }

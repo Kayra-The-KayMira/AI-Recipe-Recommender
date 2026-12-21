@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    
+<body data-default-image="{{ default_image_url }}">
+
     <section class="intro">
         <p class="brand">AI Recipe Recommender</p>
         <h1>What can you cook with what you have?</h1>
@@ -38,6 +38,47 @@
     </section>
 
     <main class="container">
+        <section id="featured" class="featured"{% if not featured_recipes %} hidden{% endif %}>
+            <div class="section-header">
+                <h2 class="section-title">Today's Specials</h2>
+                <p class="section-subtitle">Hand-picked dishes from our recipe collection</p>
+            </div>
+
+            <div class="recipe-grid">
+                {% for recipe in featured_recipes %}
+                <article class="dish featured-dish">
+                    <div class="dish-media">
+                        <img
+                            class="dish-photo"
+                            src="{{ recipe.image_url }}"
+                            alt="{{ recipe.name }}"
+                            loading="lazy"
+                            onerror="if (!this.dataset.fallbackTried && this.getAttribute('src') !== '{{ default_image_url }}') { this.dataset.fallbackTried = '1'; this.src = '{{ default_image_url }}'; } else { this.onerror = null; this.closest('.dish').classList.add('no-photo'); }"
+                        >
+                    </div>
+                    <div class="dish-body">
+                        <h3 class="dish-line">
+                            <span class="dish-name">{{ recipe.name }}</span>
+                            {% if recipe.cooking_time is not none %}
+                            <span class="dish-leader" aria-hidden="true"></span>
+                            <span class="dish-time">{{ recipe.cooking_time }} min</span>
+                            {% endif %}
+                        </h3>
+                        <p class="dish-meta">
+                            {% if recipe.category %}<span class="dish-category">{{ recipe.category }}</span>{% endif %}
+                            {% if recipe.servings %}<span>Serves {{ recipe.servings }}</span>{% endif %}
+                        </p>
+                        {% if recipe.summary %}<p class="dish-desc">{{ recipe.summary }}</p>{% endif %}
+                        {% if recipe.ingredients %}
+                        <p class="dish-list"><strong>Ingredients</strong> {{ recipe.ingredients[:6] | join(", ") }}{% if recipe.ingredients | length > 6 %}...{% endif %}</p>
+                        <button type="button" class="featured-action" data-example="{{ recipe.ingredients[:4] | join(', ') }}">Find similar recipes</button>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
         <section id="results"{% if not recipes %} hidden{% endif %}>
             <div class="filters">
                 <label>
@@ -71,16 +112,30 @@
             <div id="recipe-grid" class="recipe-grid">
                 {# Server-side copy of the results (used when the form is sent without JavaScript) #}
                 {% for recipe in recipes %}
-                <article class="dish no-photo{% if loop.first %} dish-top{% endif %}">
+                <article class="dish{% if loop.first %} dish-top{% endif %}">
+                    <div class="dish-media">
+                        <img
+                            class="dish-photo"
+                            src="{{ recipe.image_url }}"
+                            alt="{{ recipe.name }}"
+                            loading="lazy"
+                            onerror="if (!this.dataset.fallbackTried && this.getAttribute('src') !== '{{ default_image_url }}') { this.dataset.fallbackTried = '1'; this.src = '{{ default_image_url }}'; } else { this.onerror = null; this.closest('.dish').classList.add('no-photo'); }"
+                        >
+                        {% if recipe.is_category_fallback %}
+                        <span class="photo-badge">Category preview</span>
+                        {% endif %}
+                    </div>
                     <div class="dish-body">
                         {% if loop.first %}<p class="top-pick">Top pick</p>{% endif %}
                         <h3 class="dish-line">
                             <span class="dish-name">{{ recipe.name }}</span>
+                            {% if recipe.cooking_time is not none %}
                             <span class="dish-leader" aria-hidden="true"></span>
                             <span class="dish-time">{{ recipe.cooking_time }} min</span>
+                            {% endif %}
                         </h3>
                         <p class="dish-meta">
-                            {% if recipe.category %}<span>{{ recipe.category }}</span>{% endif %}
+                            {% if recipe.category %}<span class="dish-category">{{ recipe.category }}</span>{% endif %}
                             {% if recipe.servings %}<span>Serves {{ recipe.servings }}</span>{% endif %}
                             <span class="dish-match">{{ recipe.match_percentage | round | int }}% match</span>
                         </p>

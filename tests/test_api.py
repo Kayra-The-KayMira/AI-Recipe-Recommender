@@ -52,6 +52,7 @@ def test_recommend_response_fields(client):
         "summary", "instructions", "ingredients", "allergens", "tags",
         "matching_ingredients", "missing_ingredients", "match_percentage",
         "is_complete", "recommendation_score", "is_vegetarian", "is_vegan",
+        "image_url", "is_category_fallback",
     }
     assert set(recipe) == expected
 
@@ -454,3 +455,95 @@ def test_dataset_load_failure_gives_clear_error(monkeypatch):
     r = client.post("/api/recommend", json={"ingredients": ["egg"]})
     assert r.status_code == 503
     assert error_code(r) == "data_unavailable"
+# ------------------------------ Images & showcase -------------------------
+
+def test_recipe_with_custom_slug_image_uses_own_photo(client):
+    recipe = post(client, {"ingredients": ["egg", "cheese"]}).get_json()["recipes"][0]
+    assert recipe["name"] == "Cheese Omelette"
+    assert recipe["image_url"] == "/static/images/recipes/cheese-omelette.jpg"
+    assert recipe["is_category_fallback"] is False
+
+
+def test_recipe_with_mapped_id_uses_own_photo():
+    recipes = [{
+        "id": "plwb:56094", "name": "Greek salad (choriatiki)",
+        "ingredients": ["tomato", "cucumber"], "instructions": ["Mix."],
+        "cooking_time": 10, "category": "lunch", "servings": 2,
+    }]
+    recipe = make_client(recipes).post(
+        "/api/recommend", json={"ingredients": ["tomato"]}
+    ).get_json()["recipes"][0]
+    assert recipe["image_url"] == "/static/images/recipes/greek-salad.jpg"
+    assert recipe["is_category_fallback"] is False
+
+
+def test_recipe_with_explicit_image_url_uses_own_photo():
+    recipes = [
+        {"id": "x:1", "name": "Remote Dish", "ingredients": ["rice"],
+         "instructions": ["Cook."], "cooking_time": 10, "category": "dinner",
+         "servings": 1, "image": "https://example.com/remote-dish.jpg"},
+        {"id": "x:2", "name": "Broken Local Dish", "ingredients": ["rice"],
+         "instructions": ["Cook."], "cooking_time": 10, "category": "dinner",
+         "servings": 1, "image": "images/recipes/does-not-exist.jpg"},
+    ]
+    body = make_client(recipes).post(
+        "/api/recommend", json={"ingredients": ["rice"]}
+    ).get_json()["recipes"]
+    by_name = {r["name"]: r for r in body}
+
+    assert by_name["Remote Dish"]["image_url"] == "https://example.com/remote-dish.jpg"
+    assert by_name["Remote Dish"]["is_category_fallback"] is False
+    assert by_name["Broken Local Dish"]["image_url"] == "/static/images/categories/dinner.jpg"
+    assert by_name["Broken Local Dish"]["is_category_fallback"] is True
+
+
+def test_recipe_without_photo_uses_category_fallback():
+    recipes = [{
+        "id": "x:3", "name": "Plain Porridge", "ingredients": ["oats"],
+        "instructions": ["Simmer."], "cooking_time": 10,
+        "category": "Breakfast", "servings": 1,
+    }]
+    recipe = make_client(recipes).post(
+        "/api/recommend", json={"ingredients": ["oats"]}
+    ).get_json()["recipes"][0]
+    assert recipe["image_url"] == "/static/images/categories/breakfast.jpg"
+    assert recipe["is_category_fallback"] is True
+
+
+def test_recipe_with_unknown_or_missing_category_uses_default_image():
+    recipes = [
+        {"id": "x:4", "name": "Mystery Stew", "ingredients": ["salt"],
+         "instructions": ["Stir."], "cooking_time": 15,
+         "category": "Space Food", "servings": 2},
+        {"id": "x:5", "name": "Uncategorized Dish", "ingredients": ["salt"],
+         "instructions": ["Stir."], "cooking_time": 15,
+         "category": None, "servings": 2},
+    ]
+    body = make_client(recipes).post(
+        "/api/recommend", json={"ingredients": ["salt"]}
+    ).get_json()["recipes"]
+    for recipe in body:
+        assert recipe["image_url"] == "/static/images/categories/default.jpg"
+        assert recipe["is_category_fallback"] is True
+
+
+def test_real_dataset_home_page_shows_todays_specials():
+    from app import FEATURED_LIMIT, create_app
+
+    real = create_app(use_ai=False).test_client()
+    r = real.get("/")
+    assert r.status_code == 200
+    assert b"Today's Specials" in r.data
+    assert r.data.count(b'class="dish featured-dish"') == FEATURED_LIMIT
+    assert b"/static/images/recipes/" in r.data
+    assert b"Category preview" not in r.data
+
+
+def test_real_dataset_form_post_hides_specials_and_shows_preview_badge():
+    from app import create_app
+
+    real = create_app(use_ai=False).test_client()
+    r = real.post("/", data={"ingredients": "salt"})
+    assert r.status_code == 200
+    assert b"Category preview" in r.data
+    assert b'class="dish featured-dish"' not in r.data

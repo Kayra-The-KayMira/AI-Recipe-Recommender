@@ -51,7 +51,9 @@ Backend: Flask (`app.py`). All responses are JSON. By default the server runs at
       "is_complete": true,
       "recommendation_score": 92.5,
       "is_vegetarian": true,
-      "is_vegan": false
+      "is_vegan": false,
+      "image_url": "/static/images/recipes/cheese-omelette.jpg",
+      "is_category_fallback": false
     }
   ]
 }
@@ -62,6 +64,8 @@ Backend: Flask (`app.py`). All responses are JSON. By default the server runs at
 - `instructions` is a single text (the cooking steps are joined).
 - `cooking_time` is in minutes. It is `null` when the cooking time is unknown, so the UI must check for `null`.
 - `category` is lowercase (`dinner`, `dessert`, `lunch`, `snack`, `drink`, `breakfast`, `other`).
+- `image_url`: recipe photo path (custom photo when available, otherwise category fallback under `/static/images/categories/`).
+- `is_category_fallback`: `false` when the recipe uses its own photo, `true` when it uses a shared category or default preview image.
 - If no recipe matches, `{"count": 0, "total": 0, "recipes": []}` is returned (this is not an error).
 - To keep it fast, the AI similarity score is computed only for the best ~100 candidates.
 
