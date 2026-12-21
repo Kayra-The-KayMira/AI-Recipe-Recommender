@@ -1,4 +1,4 @@
-
+"""
 This file connects the frontend (HTML/JS) with the recommendation algorithm (recommender.py).
 Recipes are loaded from the real dataset in the dataset/ folder with data_loader.py.
 
